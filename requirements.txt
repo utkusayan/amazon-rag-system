@@ -1,0 +1,25 @@
+# Required Python packages for Amazon Reviews RAG project
+
+# Data processing
+numpy>=1.21.0
+
+# Weaviate vector database
+weaviate-client>=4.0.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# LLM Integration
+openai>=1.0.0
+
+# Optional: Together AI (alternative LLM provider)
+# together>=1.2.0
+
+# Optional: Phoenix tracing (for observability)
+# arize-phoenix>=3.0.0
+
+# Optional: pandas for data analysis
+# pandas>=2.0.0

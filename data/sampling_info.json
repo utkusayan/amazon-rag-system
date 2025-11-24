@@ -1,0 +1,24 @@
+{
+  "created_date": "2025-11-16T16:43:12.431254",
+  "filters_applied": {
+    "max_products": 50000,
+    "min_rating_count": 20,
+    "min_avg_rating": 3.0,
+    "min_price": 5.0,
+    "max_price": 500.0,
+    "verified_only": true,
+    "min_text_length": 50
+  },
+  "statistics": {
+    "product_count": 50000,
+    "review_count": 9015456,
+    "avg_reviews_per_product": 180.30912,
+    "products_with_reviews": 48876,
+    "products_without_reviews": 1124,
+    "verified_purchase_percentage": 100.0
+  },
+  "lines_processed": {
+    "products": 115894,
+    "reviews": 66033346
+  }
+}
