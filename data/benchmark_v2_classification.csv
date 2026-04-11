@@ -1,0 +1,4 @@
+Method,Accuracy,F1-Score,Avg Time (ms),Correct,Total
+rule_based,56.0%,0.488,1.5,56,100
+llm_based,80.0%,0.705,357.4,80,100
+hybrid,81.0%,0.719,2779.1,81,100

@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "created": "2025-12-24",
+    "description": "Benchmark dataset for thesis comparisons - Amazon RAG System (with out_of_scope)",
+    "total_queries": 160,
+    "categories": {
+      "query_classification": 90,
+      "search_relevance": 40,
+      "multi_intent": 15,
+      "context_aware": 15
+    }
+  },
+  
+  "query_classification": [
+    {"id": 1, "query": "hello", "expected_type": "greeting", "expected_secondary": null},
+    {"id": 2, "query": "hi there", "expected_type": "greeting", "expected_secondary": null},
+    {"id": 3, "query": "hey", "expected_type": "greeting", "expected_secondary": null},
+    {"id": 4, "query": "good morning", "expected_type": "greeting", "expected_secondary": null},
+    {"id": 5, "query": "thanks", "expected_type": "thanks", "expected_secondary": null},
+    {"id": 6, "query": "thank you so much", "expected_type": "thanks", "expected_secondary": null},
+    {"id": 7, "query": "appreciate it", "expected_type": "thanks", "expected_secondary": null},
+    {"id": 8, "query": "goodbye", "expected_type": "goodbye", "expected_secondary": null},
+    {"id": 9, "query": "bye", "expected_type": "goodbye", "expected_secondary": null},
+    {"id": 10, "query": "see you later", "expected_type": "goodbye", "expected_secondary": null},
+    
+    {"id": 11, "query": "what is your return policy?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 12, "query": "how do I track my order?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 13, "query": "what payment methods do you accept?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 14, "query": "how long does shipping take?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 15, "query": "can I cancel my order?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 16, "query": "what's your warranty policy?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 17, "query": "do you ship internationally?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 18, "query": "how do I contact support?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 19, "query": "what's your exchange policy?", "expected_type": "faq", "expected_secondary": null},
+    {"id": 20, "query": "how can I get a refund?", "expected_type": "faq", "expected_secondary": null},
+    
+    {"id": 21, "query": "find me running shoes", "expected_type": "product", "expected_secondary": null},
+    {"id": 22, "query": "show me blue dresses under $50", "expected_type": "product", "expected_secondary": null},
+    {"id": 23, "query": "I need comfortable sneakers", "expected_type": "product", "expected_secondary": null},
+    {"id": 24, "query": "looking for leather boots", "expected_type": "product", "expected_secondary": null},
+    {"id": 25, "query": "women's sandals with good arch support", "expected_type": "product", "expected_secondary": null},
+    {"id": 26, "query": "waterproof hiking boots", "expected_type": "product", "expected_secondary": null},
+    {"id": 27, "query": "black formal shoes for men", "expected_type": "product", "expected_secondary": null},
+    {"id": 28, "query": "kids sneakers size 5", "expected_type": "product", "expected_secondary": null},
+    {"id": 29, "query": "summer dress for wedding", "expected_type": "product", "expected_secondary": null},
+    {"id": 30, "query": "athletic shorts under $30", "expected_type": "product", "expected_secondary": null},
+    
+    {"id": 31, "query": "is this shoe comfortable?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 32, "query": "does it run small?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 33, "query": "what do people say about the quality?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 34, "query": "is it true to size?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 35, "query": "how does it hold up over time?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 36, "query": "is it worth the price?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 37, "query": "are customers happy with this?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 38, "query": "what's the real experience?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 39, "query": "does it last long?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 40, "query": "has anyone had issues with this?", "expected_type": "experience", "expected_secondary": null},
+    
+    {"id": 41, "query": "how is the comfort?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 42, "query": "what about the fit?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 43, "query": "how durable is it?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 44, "query": "is the material good?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 45, "query": "how is the warmth?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 46, "query": "is it breathable?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 47, "query": "how's the cushioning?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 48, "query": "is it waterproof?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 49, "query": "does the color fade?", "expected_type": "experience", "expected_secondary": null},
+    {"id": 50, "query": "is the sizing accurate?", "expected_type": "experience", "expected_secondary": null},
+    
+    {"id": 51, "query": "nike vs adidas running shoes", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 52, "query": "compare leather and canvas shoes", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 53, "query": "which is better, sneakers or boots?", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 54, "query": "puma or new balance for running", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 55, "query": "cotton vs polyester shirts", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 56, "query": "should I get flats or heels?", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 57, "query": "jordan or yeezy sneakers", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 58, "query": "compare these two products", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 59, "query": "which brand is better?", "expected_type": "comparison", "expected_secondary": null},
+    {"id": 60, "query": "red or blue dress?", "expected_type": "comparison", "expected_secondary": null},
+    
+    {"id": 61, "query": "create an outfit for a wedding", "expected_type": "creative", "expected_secondary": null},
+    {"id": 62, "query": "what should I wear with this dress?", "expected_type": "creative", "expected_secondary": null},
+    {"id": 63, "query": "help me style this jacket", "expected_type": "creative", "expected_secondary": null},
+    {"id": 64, "query": "suggest a casual summer look", "expected_type": "creative", "expected_secondary": null},
+    {"id": 65, "query": "coordinate an outfit for work", "expected_type": "creative", "expected_secondary": null},
+    {"id": 66, "query": "beach party outfit ideas", "expected_type": "creative", "expected_secondary": null},
+    {"id": 67, "query": "what goes with blue jeans?", "expected_type": "creative", "expected_secondary": null},
+    {"id": 68, "query": "put together a date night outfit", "expected_type": "creative", "expected_secondary": null},
+    {"id": 69, "query": "style suggestions for this top", "expected_type": "creative", "expected_secondary": null},
+    {"id": 70, "query": "how to accessorize this dress", "expected_type": "creative", "expected_secondary": null},
+    
+    {"id": 71, "query": "show me top rated shoes", "expected_type": "review_quality", "expected_secondary": null},
+    {"id": 72, "query": "best reviewed dresses", "expected_type": "review_quality", "expected_secondary": null},
+    {"id": 73, "query": "most helpful reviews", "expected_type": "review_quality", "expected_secondary": null},
+    {"id": 74, "query": "products with 5 star reviews", "expected_type": "review_quality", "expected_secondary": null},
+    {"id": 75, "query": "highest rated sneakers", "expected_type": "review_quality", "expected_secondary": null},
+    
+    {"id": 76, "query": "latest reviews for nike shoes", "expected_type": "recency", "expected_secondary": null},
+    {"id": 77, "query": "recent customer feedback", "expected_type": "recency", "expected_secondary": null},
+    {"id": 78, "query": "newest reviews this month", "expected_type": "recency", "expected_secondary": null},
+    {"id": 79, "query": "what are people saying recently?", "expected_type": "recency", "expected_secondary": null},
+    {"id": 80, "query": "most recent product reviews", "expected_type": "recency", "expected_secondary": null},
+    
+    {"id": 81, "query": "do you have laptops?", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 82, "query": "are there any technological products?", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 83, "query": "find me headphones", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 84, "query": "show me TVs", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 85, "query": "I need a refrigerator", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 86, "query": "looking for furniture", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 87, "query": "do you sell computers?", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 88, "query": "find me a smartphone", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 89, "query": "any kitchen appliances?", "expected_type": "out_of_scope", "expected_secondary": null},
+    {"id": 90, "query": "show me gaming consoles", "expected_type": "out_of_scope", "expected_secondary": null}
+  ],
+  
+  "multi_intent": [
+    {"id": 81, "query": "Hi! Can you find me running shoes?", "expected_type": "product", "expected_secondary": "greeting"},
+    {"id": 82, "query": "Hello, what's the return policy?", "expected_type": "faq", "expected_secondary": "greeting"},
+    {"id": 83, "query": "Hey! Show me dresses under $50", "expected_type": "product", "expected_secondary": "greeting"},
+    {"id": 84, "query": "Good morning! Are Nike shoes comfortable?", "expected_type": "experience", "expected_secondary": "greeting"},
+    {"id": 85, "query": "Hi there, compare Nike vs Adidas", "expected_type": "comparison", "expected_secondary": "greeting"},
+    {"id": 86, "query": "Thanks! Show me more options", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 87, "query": "Thank you! What about cheaper ones?", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 88, "query": "Thanks, can you find similar shoes?", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 89, "query": "Hello! How is the comfort on these?", "expected_type": "experience", "expected_secondary": "greeting"},
+    {"id": 90, "query": "Hey, suggest an outfit for summer", "expected_type": "creative", "expected_secondary": "greeting"},
+    {"id": 91, "query": "Hi! Is it true to size?", "expected_type": "experience", "expected_secondary": "greeting"},
+    {"id": 92, "query": "Hello, what do reviews say?", "expected_type": "review_quality", "expected_secondary": "greeting"},
+    {"id": 93, "query": "Thanks! Any waterproof options?", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 94, "query": "Hey! Best rated running shoes?", "expected_type": "product", "expected_secondary": "greeting"},
+    {"id": 95, "query": "Good evening! Find me formal shoes", "expected_type": "product", "expected_secondary": "greeting"}
+  ],
+  
+  "context_aware": [
+    {
+      "id": 96,
+      "conversation": [
+        {"role": "user", "content": "Find Nike running shoes under $80"},
+        {"role": "assistant", "content": "Here are Nike running shoes under $80..."}
+      ],
+      "followup_query": "What about Adidas?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["adidas", "running", "shoes"]
+    },
+    {
+      "id": 97,
+      "conversation": [
+        {"role": "user", "content": "Show me comfortable walking shoes"},
+        {"role": "assistant", "content": "Here are comfortable walking shoes..."}
+      ],
+      "followup_query": "Are they waterproof?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["waterproof"]
+    },
+    {
+      "id": 98,
+      "conversation": [
+        {"role": "user", "content": "Blue dresses under $50"},
+        {"role": "assistant", "content": "Here are blue dresses under $50..."}
+      ],
+      "followup_query": "Show me cheaper ones",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["cheaper", "dresses"]
+    },
+    {
+      "id": 99,
+      "conversation": [
+        {"role": "user", "content": "Find hiking boots"},
+        {"role": "assistant", "content": "Here are hiking boots..."}
+      ],
+      "followup_query": "Do they have good arch support?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["arch", "support"]
+    },
+    {
+      "id": 100,
+      "conversation": [
+        {"role": "user", "content": "Compare Nike and Adidas"},
+        {"role": "assistant", "content": "Here's a comparison..."}
+      ],
+      "followup_query": "Which has better cushioning?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["cushioning"]
+    },
+    {
+      "id": 101,
+      "conversation": [
+        {"role": "user", "content": "Show me running shoes with good reviews"},
+        {"role": "assistant", "content": "Here are highly rated running shoes..."}
+      ],
+      "followup_query": "Any under $60?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["running", "shoes", "60"]
+    },
+    {
+      "id": 102,
+      "conversation": [
+        {"role": "user", "content": "Find women's sandals"},
+        {"role": "assistant", "content": "Here are women's sandals..."}
+      ],
+      "followup_query": "How's the comfort?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["comfort"]
+    },
+    {
+      "id": 103,
+      "conversation": [
+        {"role": "user", "content": "Show me leather boots"},
+        {"role": "assistant", "content": "Here are leather boots..."}
+      ],
+      "followup_query": "Do they run large?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["size", "large"]
+    },
+    {
+      "id": 104,
+      "conversation": [
+        {"role": "user", "content": "Find athletic shorts"},
+        {"role": "assistant", "content": "Here are athletic shorts..."}
+      ],
+      "followup_query": "What colors are available?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["colors"]
+    },
+    {
+      "id": 105,
+      "conversation": [
+        {"role": "user", "content": "Show me winter jackets under $100"},
+        {"role": "assistant", "content": "Here are winter jackets..."}
+      ],
+      "followup_query": "Are they warm enough?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["warm"]
+    },
+    {
+      "id": 106,
+      "conversation": [],
+      "followup_query": "Find me running shoes",
+      "expected_type": "product",
+      "expected_refers_to_previous": false,
+      "expected_resolved_contains": ["running", "shoes"]
+    },
+    {
+      "id": 107,
+      "conversation": [],
+      "followup_query": "Hello there",
+      "expected_type": "greeting",
+      "expected_refers_to_previous": false,
+      "expected_resolved_contains": []
+    },
+    {
+      "id": 108,
+      "conversation": [
+        {"role": "user", "content": "Find me Nike shoes"},
+        {"role": "assistant", "content": "Here are Nike shoes..."}
+      ],
+      "followup_query": "Thanks, that's perfect",
+      "expected_type": "thanks",
+      "expected_refers_to_previous": false,
+      "expected_resolved_contains": []
+    },
+    {
+      "id": 109,
+      "conversation": [
+        {"role": "user", "content": "Show me formal dresses"},
+        {"role": "assistant", "content": "Here are formal dresses..."}
+      ],
+      "followup_query": "What about casual ones?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["casual", "dresses"]
+    },
+    {
+      "id": 110,
+      "conversation": [
+        {"role": "user", "content": "Find comfortable sneakers"},
+        {"role": "assistant", "content": "Here are comfortable sneakers..."}
+      ],
+      "followup_query": "How long do they last?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["durability", "last"]
+    }
+  ],
+  
+  "search_relevance": [
+    {"id": 111, "query": "comfortable running shoes", "expected_keywords": ["comfortable", "running", "shoes"], "expected_aspect": "comfort"},
+    {"id": 112, "query": "waterproof hiking boots", "expected_keywords": ["waterproof", "hiking", "boots"], "expected_aspect": "waterproof"},
+    {"id": 113, "query": "blue summer dress under $50", "expected_keywords": ["blue", "summer", "dress"], "expected_max_price": 50},
+    {"id": 114, "query": "nike running shoes with good reviews", "expected_keywords": ["nike", "running", "shoes"], "expected_brand": "nike"},
+    {"id": 115, "query": "leather boots size 10", "expected_keywords": ["leather", "boots"], "expected_size": "10"},
+    {"id": 116, "query": "warm winter jacket under $100", "expected_keywords": ["warm", "winter", "jacket"], "expected_max_price": 100, "expected_aspect": "warmth"},
+    {"id": 117, "query": "breathable athletic shorts", "expected_keywords": ["breathable", "athletic", "shorts"], "expected_aspect": "material"},
+    {"id": 118, "query": "formal black dress for wedding", "expected_keywords": ["formal", "black", "dress", "wedding"]},
+    {"id": 119, "query": "cushioned walking shoes", "expected_keywords": ["cushioned", "walking", "shoes"], "expected_aspect": "comfort"},
+    {"id": 120, "query": "durable kids sneakers", "expected_keywords": ["durable", "kids", "sneakers"], "expected_aspect": "durability"},
+    {"id": 121, "query": "true to size jeans", "expected_keywords": ["jeans"], "expected_aspect": "fit"},
+    {"id": 122, "query": "lightweight running jacket", "expected_keywords": ["lightweight", "running", "jacket"]},
+    {"id": 123, "query": "stylish ankle boots", "expected_keywords": ["stylish", "ankle", "boots"], "expected_aspect": "style"},
+    {"id": 124, "query": "cotton casual shirts", "expected_keywords": ["cotton", "casual", "shirts"], "expected_aspect": "material"},
+    {"id": 125, "query": "slip-resistant work shoes", "expected_keywords": ["slip-resistant", "work", "shoes"]},
+    {"id": 126, "query": "arch support sandals", "expected_keywords": ["arch", "support", "sandals"], "expected_aspect": "comfort"},
+    {"id": 127, "query": "moisture-wicking sports bra", "expected_keywords": ["moisture-wicking", "sports", "bra"]},
+    {"id": 128, "query": "insulated winter boots", "expected_keywords": ["insulated", "winter", "boots"], "expected_aspect": "warmth"},
+    {"id": 129, "query": "wide width running shoes", "expected_keywords": ["wide", "running", "shoes"], "expected_aspect": "fit"},
+    {"id": 130, "query": "non-slip kitchen shoes", "expected_keywords": ["non-slip", "kitchen", "shoes"]},
+    {"id": 131, "query": "shoes between $30 and $60", "expected_keywords": ["shoes"], "expected_min_price": 30, "expected_max_price": 60},
+    {"id": 132, "query": "highly rated headphones", "expected_keywords": ["headphones"], "expected_min_rating": 4.5},
+    {"id": 133, "query": "4 star shoes", "expected_keywords": ["shoes"], "expected_min_rating": 4.0},
+    {"id": 134, "query": "running shoes over $100", "expected_keywords": ["running", "shoes"], "expected_min_price": 100},
+    {"id": 135, "query": "cheap sneakers under $25", "expected_keywords": ["sneakers"], "expected_max_price": 25},
+    {"id": 136, "query": "premium leather bags", "expected_keywords": ["premium", "leather", "bags"]},
+    {"id": 137, "query": "adidas ultraboost", "expected_keywords": ["adidas", "ultraboost"], "expected_brand": "adidas"},
+    {"id": 138, "query": "nike air max", "expected_keywords": ["nike", "air", "max"], "expected_brand": "nike"},
+    {"id": 139, "query": "puma sneakers", "expected_keywords": ["puma", "sneakers"], "expected_brand": "puma"},
+    {"id": 140, "query": "new balance running", "expected_keywords": ["new", "balance", "running"], "expected_brand": "new balance"},
+    {"id": 141, "query": "red dress", "expected_keywords": ["red", "dress"], "expected_color": "red"},
+    {"id": 142, "query": "black formal shoes", "expected_keywords": ["black", "formal", "shoes"], "expected_color": "black"},
+    {"id": 143, "query": "white sneakers", "expected_keywords": ["white", "sneakers"], "expected_color": "white"},
+    {"id": 144, "query": "navy blue jacket", "expected_keywords": ["navy", "blue", "jacket"], "expected_color": "navy blue"},
+    {"id": 145, "query": "brown leather belt", "expected_keywords": ["brown", "leather", "belt"], "expected_color": "brown"},
+    {"id": 146, "query": "women's size 8 heels", "expected_keywords": ["women's", "heels"], "expected_size": "8"},
+    {"id": 147, "query": "men's large t-shirt", "expected_keywords": ["men's", "t-shirt"], "expected_size": "large"},
+    {"id": 148, "query": "xl winter coat", "expected_keywords": ["winter", "coat"], "expected_size": "xl"},
+    {"id": 149, "query": "small crossbody bag", "expected_keywords": ["crossbody", "bag"], "expected_size": "small"},
+    {"id": 150, "query": "medium gym shorts", "expected_keywords": ["gym", "shorts"], "expected_size": "medium"}
+  ]
+}

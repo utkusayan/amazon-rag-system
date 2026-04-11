@@ -1,9 +1,13 @@
 """
 Weaviate schema definitions for Amazon Reviews collections.
 """
+import logging
 import weaviate
 from weaviate.classes.config import Property, DataType, Configure, VectorDistances
 from typing import Optional
+
+# Module logger
+logger = logging.getLogger(__name__)
 
 
 def create_products_collection(client: weaviate.WeaviateClient, collection_name: str = "AmazonProducts") -> None:
@@ -16,24 +20,32 @@ def create_products_collection(client: weaviate.WeaviateClient, collection_name:
     """
     # Delete if exists
     if client.collections.exists(collection_name):
-        print(f"Deleting existing collection: {collection_name}")
+        logger.info(f"Deleting existing collection: {collection_name}")
         client.collections.delete(collection_name)
     
-    print(f"Creating collection: {collection_name}")
+    logger.info(f"Creating collection: {collection_name}")
     
     client.collections.create(
         name=collection_name,
-        vectorizer_config=Configure.Vectorizer.none(),  # We'll use default vectorization
+        # Use OpenAI for fast cloud-based vectorization (30-60 min vs 2 hours)
+        vectorizer_config=Configure.Vectorizer.text2vec_openai(
+            model="text-embedding-3-small"
+        ),
+        vector_index_config=Configure.VectorIndex.hnsw(
+            distance_metric=VectorDistances.COSINE
+        ),
         properties=[
             Property(
                 name="parent_asin",
                 data_type=DataType.TEXT,
-                description="Parent ASIN identifier"
+                description="Parent ASIN identifier",
+                skip_vectorization=True
             ),
             Property(
                 name="title",
                 data_type=DataType.TEXT,
-                description="Product title"
+                description="Product title",
+                skip_vectorization=False  # Vectorize title for semantic search
             ),
             Property(
                 name="average_rating",
@@ -53,32 +65,37 @@ def create_products_collection(client: weaviate.WeaviateClient, collection_name:
             Property(
                 name="main_category",
                 data_type=DataType.TEXT,
-                description="Main product category"
+                description="Main product category",
+                skip_vectorization=True  # Category is for filtering, not semantic search
             ),
             Property(
                 name="store",
                 data_type=DataType.TEXT,
-                description="Store name"
+                description="Store name",
+                skip_vectorization=True  # Store name for filtering only
             ),
             Property(
                 name="features",
                 data_type=DataType.TEXT,
-                description="Product features concatenated"
+                description="Product features concatenated",
+                skip_vectorization=False  # Vectorize features for semantic search
             ),
             Property(
                 name="description",
                 data_type=DataType.TEXT,
-                description="Product description concatenated"
+                description="Product description concatenated",
+                skip_vectorization=False  # Vectorize description for semantic search
             ),
             Property(
                 name="details",
                 data_type=DataType.TEXT,
-                description="Product details as JSON string"
+                description="Product details as JSON string",
+                skip_vectorization=True  # JSON metadata, skip vectorization
             ),
         ]
     )
     
-    print(f"✓ Collection '{collection_name}' created successfully!")
+    logger.info(f"✓ Collection '{collection_name}' created successfully!")
 
 
 def create_reviews_collection(client: weaviate.WeaviateClient, collection_name: str = "AmazonReviews") -> None:
@@ -91,29 +108,38 @@ def create_reviews_collection(client: weaviate.WeaviateClient, collection_name: 
     """
     # Delete if exists
     if client.collections.exists(collection_name):
-        print(f"Deleting existing collection: {collection_name}")
+        logger.info(f"Deleting existing collection: {collection_name}")
         client.collections.delete(collection_name)
     
-    print(f"Creating collection: {collection_name}")
+    logger.info(f"Creating collection: {collection_name}")
     
     client.collections.create(
         name=collection_name,
-        vectorizer_config=Configure.Vectorizer.none(),  # We'll use default vectorization
+        # Use OpenAI for fast cloud-based vectorization (enables semantic review search)
+        vectorizer_config=Configure.Vectorizer.text2vec_openai(
+            model="text-embedding-3-small"
+        ),
+        vector_index_config=Configure.VectorIndex.hnsw(
+            distance_metric=VectorDistances.COSINE
+        ),
         properties=[
             Property(
                 name="parent_asin",
                 data_type=DataType.TEXT,
-                description="Parent ASIN linking to product"
+                description="Parent ASIN linking to product",
+                skip_vectorization=True
             ),
             Property(
                 name="asin",
                 data_type=DataType.TEXT,
-                description="Specific product ASIN"
+                description="Specific product ASIN",
+                skip_vectorization=True
             ),
             Property(
                 name="user_id",
                 data_type=DataType.TEXT,
-                description="User identifier"
+                description="User identifier",
+                skip_vectorization=True
             ),
             Property(
                 name="rating",
@@ -123,12 +149,14 @@ def create_reviews_collection(client: weaviate.WeaviateClient, collection_name: 
             Property(
                 name="title",
                 data_type=DataType.TEXT,
-                description="Review title"
+                description="Review title",
+                skip_vectorization=False  # Vectorize review title
             ),
             Property(
                 name="text",
                 data_type=DataType.TEXT,
-                description="Review text content"
+                description="Review text content",
+                skip_vectorization=False  # Vectorize review text for semantic search
             ),
             Property(
                 name="verified_purchase",
@@ -148,7 +176,7 @@ def create_reviews_collection(client: weaviate.WeaviateClient, collection_name: 
         ]
     )
     
-    print(f"✓ Collection '{collection_name}' created successfully!")
+    logger.info(f"✓ Collection '{collection_name}' created successfully!")
 
 
 def setup_weaviate_collections(client: weaviate.WeaviateClient) -> None:
@@ -158,15 +186,15 @@ def setup_weaviate_collections(client: weaviate.WeaviateClient) -> None:
     Args:
         client: Weaviate client instance
     """
-    print("="*80)
-    print("SETTING UP WEAVIATE COLLECTIONS")
-    print("="*80)
+    logger.info("=" * 80)
+    logger.info("SETTING UP WEAVIATE COLLECTIONS")
+    logger.info("=" * 80)
     
     create_products_collection(client)
     create_reviews_collection(client)
     
-    print("\n✓ All collections created successfully!")
+    logger.info("✓ All collections created successfully!")
     
     # List all collections
     collections = client.collections.list_all()
-    print(f"\nAvailable collections: {list(collections.keys())}")
+    logger.info(f"Available collections: {list(collections.keys())}")

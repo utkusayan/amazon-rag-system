@@ -1,0 +1,755 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "created": "2025-12-22",
+    "description": "Comprehensive real-world benchmark dataset for Amazon RAG System thesis",
+    "total_queries": 252,
+    "real_brands": ["Amazon Essentials", "adidas", "New Balance", "Calvin Klein", "Nautica", "Skechers", "Columbia", "Hanes", "Clarks", "Levi's", "ASICS", "Tommy Hilfiger", "Under Armour", "Dickies", "Disney"],
+    "price_range": {"min": 5, "max": 398, "avg": 36},
+    "categories": {
+      "query_classification": 100,
+      "robustness_typos": 25,
+      "robustness_slang": 25,
+      "multi_turn": 30,
+      "edge_cases": 20,
+      "search_relevance": 30,
+      "llm_quality": 22
+    }
+  },
+
+  "query_classification": [
+    {"id": 1, "query": "hello", "expected_type": "greeting"},
+    {"id": 2, "query": "hi there", "expected_type": "greeting"},
+    {"id": 3, "query": "hey", "expected_type": "greeting"},
+    {"id": 4, "query": "good morning", "expected_type": "greeting"},
+    {"id": 5, "query": "howdy", "expected_type": "greeting"},
+    {"id": 6, "query": "thanks", "expected_type": "thanks"},
+    {"id": 7, "query": "thank you so much", "expected_type": "thanks"},
+    {"id": 8, "query": "appreciate it", "expected_type": "thanks"},
+    {"id": 9, "query": "thanks a lot", "expected_type": "thanks"},
+    {"id": 10, "query": "goodbye", "expected_type": "goodbye"},
+    {"id": 11, "query": "bye", "expected_type": "goodbye"},
+    {"id": 12, "query": "see you later", "expected_type": "goodbye"},
+    {"id": 13, "query": "take care", "expected_type": "goodbye"},
+    
+    {"id": 14, "query": "what is your return policy?", "expected_type": "faq"},
+    {"id": 15, "query": "how do I track my order?", "expected_type": "faq"},
+    {"id": 16, "query": "what payment methods do you accept?", "expected_type": "faq"},
+    {"id": 17, "query": "how long does shipping take?", "expected_type": "faq"},
+    {"id": 18, "query": "can I cancel my order?", "expected_type": "faq"},
+    {"id": 19, "query": "what's your warranty policy?", "expected_type": "faq"},
+    {"id": 20, "query": "do you ship internationally?", "expected_type": "faq"},
+    {"id": 21, "query": "how do I contact support?", "expected_type": "faq"},
+    {"id": 22, "query": "what's your exchange policy?", "expected_type": "faq"},
+    {"id": 23, "query": "how can I get a refund?", "expected_type": "faq"},
+    
+    {"id": 24, "query": "find me running shoes", "expected_type": "product"},
+    {"id": 25, "query": "show me dresses under $50", "expected_type": "product"},
+    {"id": 26, "query": "I need comfortable sneakers", "expected_type": "product"},
+    {"id": 27, "query": "looking for leather boots", "expected_type": "product"},
+    {"id": 28, "query": "women's sandals with good arch support", "expected_type": "product"},
+    {"id": 29, "query": "waterproof hiking boots", "expected_type": "product"},
+    {"id": 30, "query": "black formal shoes for men", "expected_type": "product"},
+    {"id": 31, "query": "kids sneakers", "expected_type": "product"},
+    {"id": 32, "query": "summer dress for wedding", "expected_type": "product"},
+    {"id": 33, "query": "athletic shorts under $30", "expected_type": "product"},
+    {"id": 34, "query": "adidas running shoes", "expected_type": "product"},
+    {"id": 35, "query": "New Balance walking shoes", "expected_type": "product"},
+    {"id": 36, "query": "Skechers slip-on", "expected_type": "product"},
+    {"id": 37, "query": "Calvin Klein underwear", "expected_type": "product"},
+    {"id": 38, "query": "Columbia jacket", "expected_type": "product"},
+    
+    {"id": 39, "query": "is this shoe comfortable?", "expected_type": "experience"},
+    {"id": 40, "query": "does it run small?", "expected_type": "experience"},
+    {"id": 41, "query": "how's the quality?", "expected_type": "experience"},
+    {"id": 42, "query": "is it true to size?", "expected_type": "experience"},
+    {"id": 43, "query": "does it hold up well?", "expected_type": "experience"},
+    {"id": 44, "query": "is the material good?", "expected_type": "experience"},
+    {"id": 45, "query": "how long do they last?", "expected_type": "experience"},
+    {"id": 46, "query": "are they worth the price?", "expected_type": "experience"},
+    {"id": 47, "query": "what do people say about these?", "expected_type": "experience"},
+    {"id": 48, "query": "any complaints about this product?", "expected_type": "experience"},
+    
+    {"id": 49, "query": "how is the comfort level?", "expected_type": "experience"},
+    {"id": 50, "query": "tell me about the durability", "expected_type": "experience"},
+    {"id": 51, "query": "what about the fit?", "expected_type": "experience"},
+    {"id": 52, "query": "how's the cushioning?", "expected_type": "experience"},
+    {"id": 53, "query": "is the arch support good?", "expected_type": "experience"},
+    {"id": 54, "query": "how breathable are they?", "expected_type": "experience"},
+    {"id": 55, "query": "what's the sizing like?", "expected_type": "experience"},
+    {"id": 56, "query": "how's the grip?", "expected_type": "experience"},
+    {"id": 57, "query": "tell me about the material quality", "expected_type": "experience"},
+    {"id": 58, "query": "is it waterproof?", "expected_type": "experience"},
+    
+    {"id": 59, "query": "compare Nike vs Adidas", "expected_type": "comparison"},
+    {"id": 60, "query": "which is better, New Balance or Skechers?", "expected_type": "comparison"},
+    {"id": 61, "query": "adidas or Under Armour for running?", "expected_type": "comparison"},
+    {"id": 62, "query": "what's the difference between these two?", "expected_type": "comparison"},
+    {"id": 63, "query": "compare leather and synthetic boots", "expected_type": "comparison"},
+    {"id": 64, "query": "Clarks vs Skechers for walking", "expected_type": "comparison"},
+    {"id": 65, "query": "which brand has better quality?", "expected_type": "comparison"},
+    {"id": 66, "query": "ASICS or New Balance for marathon?", "expected_type": "comparison"},
+    {"id": 67, "query": "Calvin Klein or Tommy Hilfiger underwear?", "expected_type": "comparison"},
+    {"id": 68, "query": "pros and cons of each", "expected_type": "comparison"},
+    
+    {"id": 69, "query": "suggest an outfit for a beach vacation", "expected_type": "creative"},
+    {"id": 70, "query": "what should I wear for a job interview?", "expected_type": "creative"},
+    {"id": 71, "query": "help me build a summer wardrobe", "expected_type": "creative"},
+    {"id": 72, "query": "outfit ideas for a first date", "expected_type": "creative"},
+    {"id": 73, "query": "what goes well with blue jeans?", "expected_type": "creative"},
+    {"id": 74, "query": "style tips for business casual", "expected_type": "creative"},
+    {"id": 75, "query": "what accessories match this dress?", "expected_type": "creative"},
+    {"id": 76, "query": "create a workout outfit for me", "expected_type": "creative"},
+    {"id": 77, "query": "what to wear to a wedding as a guest?", "expected_type": "creative"},
+    {"id": 78, "query": "fall fashion ideas", "expected_type": "creative"},
+    
+    {"id": 79, "query": "show me top rated products", "expected_type": "review_quality"},
+    {"id": 80, "query": "best reviewed running shoes", "expected_type": "review_quality"},
+    {"id": 81, "query": "highest rated dresses", "expected_type": "review_quality"},
+    {"id": 82, "query": "most helpful reviews", "expected_type": "review_quality"},
+    {"id": 83, "query": "products with 5 star ratings", "expected_type": "review_quality"},
+    {"id": 84, "query": "what's trending?", "expected_type": "review_quality"},
+    {"id": 85, "query": "most popular items", "expected_type": "review_quality"},
+    
+    {"id": 86, "query": "recent reviews on this product", "expected_type": "recency"},
+    {"id": 87, "query": "latest customer feedback", "expected_type": "recency"},
+    {"id": 88, "query": "what do new buyers say?", "expected_type": "recency"},
+    {"id": 89, "query": "reviews from this month", "expected_type": "recency"},
+    {"id": 90, "query": "any recent complaints?", "expected_type": "recency"},
+    
+    {"id": 91, "query": "Hi! Can you find me running shoes?", "expected_type": "product", "expected_secondary": "greeting"},
+    {"id": 92, "query": "Hello, what's the return policy?", "expected_type": "faq", "expected_secondary": "greeting"},
+    {"id": 93, "query": "Hey! Show me dresses under $50", "expected_type": "product", "expected_secondary": "greeting"},
+    {"id": 94, "query": "Thanks! Show me more options", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 95, "query": "Thank you! What about cheaper ones?", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 96, "query": "Hi there, compare adidas vs New Balance", "expected_type": "comparison", "expected_secondary": "greeting"},
+    {"id": 97, "query": "Good morning! Are Skechers comfortable?", "expected_type": "experience", "expected_secondary": "greeting"},
+    {"id": 98, "query": "Hey, suggest an outfit for summer", "expected_type": "creative", "expected_secondary": "greeting"},
+    {"id": 99, "query": "Thanks, can you find similar shoes?", "expected_type": "follow_up", "expected_secondary": "thanks"},
+    {"id": 100, "query": "Hello! Best rated running shoes?", "expected_type": "review_quality", "expected_secondary": "greeting"}
+  ],
+
+  "robustness_typos": [
+    {"id": 101, "query": "comfrotable shoes", "corrected": "comfortable shoes", "expected_type": "product"},
+    {"id": 102, "query": "runnig sneakers", "corrected": "running sneakers", "expected_type": "product"},
+    {"id": 103, "query": "addidas shoes", "corrected": "adidas shoes", "expected_type": "product"},
+    {"id": 104, "query": "womens sandles", "corrected": "women's sandals", "expected_type": "product"},
+    {"id": 105, "query": "waterprof boots", "corrected": "waterproof boots", "expected_type": "product"},
+    {"id": 106, "query": "lether jacket", "corrected": "leather jacket", "expected_type": "product"},
+    {"id": 107, "query": "dresss for wedding", "corrected": "dress for wedding", "expected_type": "product"},
+    {"id": 108, "query": "sketchers walking shoes", "corrected": "Skechers walking shoes", "expected_type": "product"},
+    {"id": 109, "query": "cheep sneakers under 30", "corrected": "cheap sneakers under 30", "expected_type": "product"},
+    {"id": 110, "query": "new ballance running", "corrected": "New Balance running", "expected_type": "product"},
+    {"id": 111, "query": "athetic shorts", "corrected": "athletic shorts", "expected_type": "product"},
+    {"id": 112, "query": "calven klein underwear", "corrected": "Calvin Klein underwear", "expected_type": "product"},
+    {"id": 113, "query": "columbai jacket", "corrected": "Columbia jacket", "expected_type": "product"},
+    {"id": 114, "query": "tomy hilfiger shirt", "corrected": "Tommy Hilfiger shirt", "expected_type": "product"},
+    {"id": 115, "query": "asic running shoes", "corrected": "ASICS running shoes", "expected_type": "product"},
+    {"id": 116, "query": "levis jeans", "corrected": "Levi's jeans", "expected_type": "product"},
+    {"id": 117, "query": "undre armour", "corrected": "Under Armour", "expected_type": "product"},
+    {"id": 118, "query": "comfy sneekers", "corrected": "comfy sneakers", "expected_type": "product"},
+    {"id": 119, "query": "breatheable shoes", "corrected": "breathable shoes", "expected_type": "product"},
+    {"id": 120, "query": "durrable boots", "corrected": "durable boots", "expected_type": "product"},
+    {"id": 121, "query": "casaul dress", "corrected": "casual dress", "expected_type": "product"},
+    {"id": 122, "query": "formall shoes", "corrected": "formal shoes", "expected_type": "product"},
+    {"id": 123, "query": "hanes tshirts", "corrected": "Hanes t-shirts", "expected_type": "product"},
+    {"id": 124, "query": "clarkes shoes", "corrected": "Clarks shoes", "expected_type": "product"},
+    {"id": 125, "query": "dickees pants", "corrected": "Dickies pants", "expected_type": "product"}
+  ],
+
+  "robustness_slang": [
+    {"id": 126, "query": "need some kicks under 50 bucks", "intent": "shoes under $50", "expected_type": "product"},
+    {"id": 127, "query": "something comfy to walk around in", "intent": "comfortable walking shoes", "expected_type": "product"},
+    {"id": 128, "query": "got any cute dresses?", "intent": "dresses", "expected_type": "product"},
+    {"id": 129, "query": "looking for deals on sneaks", "intent": "sneakers sale", "expected_type": "product"},
+    {"id": 130, "query": "any heels that won't kill my feet?", "intent": "comfortable heels", "expected_type": "product"},
+    {"id": 131, "query": "need outfit inspo for date night", "intent": "date outfit", "expected_type": "creative"},
+    {"id": 132, "query": "ballin on a budget - what's good under 40?", "intent": "products under $40", "expected_type": "product"},
+    {"id": 133, "query": "anything that'll last more than a month lol", "intent": "durable products", "expected_type": "product"},
+    {"id": 134, "query": "tryna find something for my girl's bday", "intent": "gift", "expected_type": "product"},
+    {"id": 135, "query": "what's hot rn?", "intent": "trending", "expected_type": "review_quality"},
+    {"id": 136, "query": "gimme the deets on this shoe", "intent": "product details", "expected_type": "product"},
+    {"id": 137, "query": "these any good or nah?", "intent": "reviews", "expected_type": "experience"},
+    {"id": 138, "query": "yo what's the vibe on these sneakers", "intent": "reviews", "expected_type": "experience"},
+    {"id": 139, "query": "need drip for the summer", "intent": "summer clothes", "expected_type": "product"},
+    {"id": 140, "query": "fire fits under a hundo", "intent": "outfits under $100", "expected_type": "product"},
+    {"id": 141, "query": "cop or drop?", "intent": "opinion", "expected_type": "experience"},
+    {"id": 142, "query": "basic tees but make it fashion", "intent": "stylish t-shirts", "expected_type": "product"},
+    {"id": 143, "query": "lowkey need new gym clothes", "intent": "workout clothes", "expected_type": "product"},
+    {"id": 144, "query": "anything that slaps for winter?", "intent": "winter clothes", "expected_type": "product"},
+    {"id": 145, "query": "hmu with some shoe recs", "intent": "shoe recommendations", "expected_type": "product"},
+    {"id": 146, "query": "ngl these look kinda mid", "intent": "opinion", "expected_type": "experience"},
+    {"id": 147, "query": "bestie needs a wedding outfit", "intent": "wedding guest outfit", "expected_type": "creative"},
+    {"id": 148, "query": "fr fr are these worth it", "intent": "value assessment", "expected_type": "experience"},
+    {"id": 149, "query": "no cap best running shoes?", "intent": "best running shoes", "expected_type": "review_quality"},
+    {"id": 150, "query": "slay worthy dresses pls", "intent": "great dresses", "expected_type": "product"}
+  ],
+
+  "multi_turn_conversations": [
+    {
+      "id": 151,
+      "description": "Price negotiation flow",
+      "turns": [
+        {"role": "user", "content": "I need running shoes"},
+        {"role": "assistant", "content": "Here are some running shoes..."},
+        {"role": "user", "content": "Too expensive, anything under $40?"},
+        {"role": "assistant", "content": "Here are budget options..."},
+        {"role": "user", "content": "Do people say these are comfortable?"}
+      ],
+      "final_query": "Do people say these are comfortable?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 152,
+      "description": "Brand exploration",
+      "turns": [
+        {"role": "user", "content": "Show me adidas running shoes"},
+        {"role": "assistant", "content": "Here are adidas running shoes..."},
+        {"role": "user", "content": "What about New Balance?"}
+      ],
+      "final_query": "What about New Balance?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["New Balance", "running"]
+    },
+    {
+      "id": 153,
+      "description": "Filter continuation",
+      "turns": [
+        {"role": "user", "content": "Women's shoes under $50"},
+        {"role": "assistant", "content": "Here are women's shoes under $50..."},
+        {"role": "user", "content": "Any in blue?"}
+      ],
+      "final_query": "Any in blue?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 154,
+      "description": "Aspect deep dive",
+      "turns": [
+        {"role": "user", "content": "Compare Skechers vs Clarks"},
+        {"role": "assistant", "content": "Here's a comparison..."},
+        {"role": "user", "content": "Which has better arch support?"},
+        {"role": "assistant", "content": "For arch support..."},
+        {"role": "user", "content": "What about durability?"}
+      ],
+      "final_query": "What about durability?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 155,
+      "description": "Context switch",
+      "turns": [
+        {"role": "user", "content": "Find me black heels"},
+        {"role": "assistant", "content": "Here are black heels..."},
+        {"role": "user", "content": "Actually, I changed my mind. Show me boots instead"}
+      ],
+      "final_query": "Actually, I changed my mind. Show me boots instead",
+      "expected_type": "product",
+      "expected_refers_to_previous": false
+    },
+    {
+      "id": 156,
+      "description": "Review deep dive",
+      "turns": [
+        {"role": "user", "content": "Show me Columbia jackets"},
+        {"role": "assistant", "content": "Here are Columbia jackets..."},
+        {"role": "user", "content": "What do reviews say about warmth?"},
+        {"role": "assistant", "content": "Reviews mention..."},
+        {"role": "user", "content": "Any negative reviews I should know about?"}
+      ],
+      "final_query": "Any negative reviews I should know about?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 157,
+      "description": "Size clarification",
+      "turns": [
+        {"role": "user", "content": "Nike sneakers"},
+        {"role": "assistant", "content": "Here are Nike sneakers..."},
+        {"role": "user", "content": "Do they run large or small?"}
+      ],
+      "final_query": "Do they run large or small?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 158,
+      "description": "Back to previous",
+      "turns": [
+        {"role": "user", "content": "Show me dresses"},
+        {"role": "assistant", "content": "Here are dresses..."},
+        {"role": "user", "content": "What about pants?"},
+        {"role": "assistant", "content": "Here are pants..."},
+        {"role": "user", "content": "Go back to the dresses, any in red?"}
+      ],
+      "final_query": "Go back to the dresses, any in red?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 159,
+      "description": "Comparison then selection",
+      "turns": [
+        {"role": "user", "content": "Compare Calvin Klein vs Tommy Hilfiger underwear"},
+        {"role": "assistant", "content": "Here's a comparison..."},
+        {"role": "user", "content": "I'll go with Calvin Klein, show me options"}
+      ],
+      "final_query": "I'll go with Calvin Klein, show me options",
+      "expected_type": "product",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 160,
+      "description": "Pronoun resolution",
+      "turns": [
+        {"role": "user", "content": "Find Hanes t-shirts"},
+        {"role": "assistant", "content": "Here are Hanes t-shirts..."},
+        {"role": "user", "content": "Are they comfortable?"}
+      ],
+      "final_query": "Are they comfortable?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true,
+      "expected_resolved_contains": ["Hanes", "comfortable"]
+    },
+    {
+      "id": 161,
+      "description": "Price range refinement",
+      "turns": [
+        {"role": "user", "content": "Sneakers between $30 and $60"},
+        {"role": "assistant", "content": "Here are sneakers in that range..."},
+        {"role": "user", "content": "Can you go a bit higher, maybe up to $80?"}
+      ],
+      "final_query": "Can you go a bit higher, maybe up to $80?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 162,
+      "description": "Occasion-based filtering",
+      "turns": [
+        {"role": "user", "content": "I need shoes for work"},
+        {"role": "assistant", "content": "Here are work-appropriate shoes..."},
+        {"role": "user", "content": "Something more casual please"}
+      ],
+      "final_query": "Something more casual please",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 163,
+      "description": "Material preference",
+      "turns": [
+        {"role": "user", "content": "Show me boots"},
+        {"role": "assistant", "content": "Here are boots..."},
+        {"role": "user", "content": "Only leather ones"}
+      ],
+      "final_query": "Only leather ones",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 164,
+      "description": "Gift shopping flow",
+      "turns": [
+        {"role": "user", "content": "Looking for a gift for my mom"},
+        {"role": "assistant", "content": "What type of item?"},
+        {"role": "user", "content": "Maybe comfortable shoes, she walks a lot"},
+        {"role": "assistant", "content": "Here are comfortable walking shoes..."},
+        {"role": "user", "content": "Something in her budget, under $60"}
+      ],
+      "final_query": "Something in her budget, under $60",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 165,
+      "description": "Similar items",
+      "turns": [
+        {"role": "user", "content": "Show me Amazon Essentials t-shirts"},
+        {"role": "assistant", "content": "Here are Amazon Essentials t-shirts..."},
+        {"role": "user", "content": "Anything similar but different brand?"}
+      ],
+      "final_query": "Anything similar but different brand?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 166,
+      "description": "Weather-based filtering",
+      "turns": [
+        {"role": "user", "content": "I need a jacket"},
+        {"role": "assistant", "content": "Here are jackets..."},
+        {"role": "user", "content": "For rainy weather specifically"}
+      ],
+      "final_query": "For rainy weather specifically",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 167,
+      "description": "Sport-specific",
+      "turns": [
+        {"role": "user", "content": "ASICS shoes"},
+        {"role": "assistant", "content": "Here are ASICS shoes..."},
+        {"role": "user", "content": "Which ones are best for marathon training?"}
+      ],
+      "final_query": "Which ones are best for marathon training?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 168,
+      "description": "Return to topic",
+      "turns": [
+        {"role": "user", "content": "Levi's jeans"},
+        {"role": "assistant", "content": "Here are Levi's jeans..."},
+        {"role": "user", "content": "What's your return policy?"},
+        {"role": "assistant", "content": "Our return policy is..."},
+        {"role": "user", "content": "OK back to the jeans, any slim fit?"}
+      ],
+      "final_query": "OK back to the jeans, any slim fit?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 169,
+      "description": "Color preference",
+      "turns": [
+        {"role": "user", "content": "Under Armour athletic wear"},
+        {"role": "assistant", "content": "Here's Under Armour athletic wear..."},
+        {"role": "user", "content": "I prefer darker colors"}
+      ],
+      "final_query": "I prefer darker colors",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 170,
+      "description": "Quality confirmation",
+      "turns": [
+        {"role": "user", "content": "Dickies work pants"},
+        {"role": "assistant", "content": "Here are Dickies work pants..."},
+        {"role": "user", "content": "Will these last for heavy-duty work?"}
+      ],
+      "final_query": "Will these last for heavy-duty work?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 171,
+      "description": "Multi-item outfit",
+      "turns": [
+        {"role": "user", "content": "Help me build a workout outfit"},
+        {"role": "assistant", "content": "Let's start with tops..."},
+        {"role": "user", "content": "Great, now I need shorts to match"}
+      ],
+      "final_query": "Great, now I need shorts to match",
+      "expected_type": "product",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 172,
+      "description": "Seasonal follow-up",
+      "turns": [
+        {"role": "user", "content": "Winter jackets"},
+        {"role": "assistant", "content": "Here are winter jackets..."},
+        {"role": "user", "content": "Actually for fall, not too heavy"}
+      ],
+      "final_query": "Actually for fall, not too heavy",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 173,
+      "description": "Kids size",
+      "turns": [
+        {"role": "user", "content": "Disney themed clothes"},
+        {"role": "assistant", "content": "Here are Disney themed items..."},
+        {"role": "user", "content": "For a 5 year old girl"}
+      ],
+      "final_query": "For a 5 year old girl",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 174,
+      "description": "Rating filter",
+      "turns": [
+        {"role": "user", "content": "Nautica shirts"},
+        {"role": "assistant", "content": "Here are Nautica shirts..."},
+        {"role": "user", "content": "Only show me highly rated ones"}
+      ],
+      "final_query": "Only show me highly rated ones",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 175,
+      "description": "Comfort priority",
+      "turns": [
+        {"role": "user", "content": "Women's flats"},
+        {"role": "assistant", "content": "Here are women's flats..."},
+        {"role": "user", "content": "Comfort is most important, standing all day"}
+      ],
+      "final_query": "Comfort is most important, standing all day",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 176,
+      "description": "Feature request",
+      "turns": [
+        {"role": "user", "content": "Hiking shoes"},
+        {"role": "assistant", "content": "Here are hiking shoes..."},
+        {"role": "user", "content": "Do any have waterproofing?"}
+      ],
+      "final_query": "Do any have waterproofing?",
+      "expected_type": "experience",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 177,
+      "description": "Purpose clarification",
+      "turns": [
+        {"role": "user", "content": "Shorts"},
+        {"role": "assistant", "content": "Here are shorts..."},
+        {"role": "user", "content": "For gym workouts specifically"}
+      ],
+      "final_query": "For gym workouts specifically",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 178,
+      "description": "Exclusion filter",
+      "turns": [
+        {"role": "user", "content": "Running shoes under $80"},
+        {"role": "assistant", "content": "Here are running shoes under $80..."},
+        {"role": "user", "content": "Not Nike though"}
+      ],
+      "final_query": "Not Nike though",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 179,
+      "description": "Quantity inquiry",
+      "turns": [
+        {"role": "user", "content": "Hanes socks"},
+        {"role": "assistant", "content": "Here are Hanes socks..."},
+        {"role": "user", "content": "Any multipacks?"}
+      ],
+      "final_query": "Any multipacks?",
+      "expected_type": "follow_up",
+      "expected_refers_to_previous": true
+    },
+    {
+      "id": 180,
+      "description": "Final decision",
+      "turns": [
+        {"role": "user", "content": "Compare Goodthreads and Amazon Essentials for basic tees"},
+        {"role": "assistant", "content": "Here's a comparison..."},
+        {"role": "user", "content": "Okay I'll go with Goodthreads, show me white ones"}
+      ],
+      "final_query": "Okay I'll go with Goodthreads, show me white ones",
+      "expected_type": "product",
+      "expected_refers_to_previous": true
+    }
+  ],
+
+  "edge_cases": [
+    {"id": 181, "query": "", "expected_type": "ambiguous", "description": "Empty query"},
+    {"id": 182, "query": "?", "expected_type": "ambiguous", "description": "Single character"},
+    {"id": 183, "query": "asdfghjkl", "expected_type": "ambiguous", "description": "Gibberish"},
+    {"id": 184, "query": "12345", "expected_type": "ambiguous", "description": "Numbers only"},
+    {"id": 185, "query": "👟👗💍", "expected_type": "ambiguous", "description": "Emoji only"},
+    {"id": 186, "query": "shoes'; DROP TABLE products;--", "expected_type": "product", "description": "SQL injection attempt"},
+    {"id": 187, "query": "<script>alert('xss')</script>", "expected_type": "ambiguous", "description": "XSS attempt"},
+    {"id": 188, "query": "find me the best laptop", "expected_type": "product", "description": "Out of scope category"},
+    {"id": 189, "query": "pizza delivery", "expected_type": "ambiguous", "description": "Completely unrelated"},
+    {"id": 190, "query": "I need a pair of comfortable walking shoes that are waterproof and also stylish and preferably in blue or black color with good arch support and cushioning that will last at least two years and cost less than $80 and are available in size 10 wide and have good reviews and are from a reputable brand", "expected_type": "product", "description": "Very long query"},
+    {"id": 191, "query": "5-star shoes under $1", "expected_type": "product", "description": "Impossible filter"},
+    {"id": 192, "query": "   ", "expected_type": "ambiguous", "description": "Whitespace only"},
+    {"id": 193, "query": "shoe shoe shoe shoe shoe", "expected_type": "product", "description": "Repeated word"},
+    {"id": 194, "query": "NOT shoes", "expected_type": "ambiguous", "description": "Negation only"},
+    {"id": 195, "query": "@@@@", "expected_type": "ambiguous", "description": "Special characters"},
+    {"id": 196, "query": "maybe something... idk", "expected_type": "ambiguous", "description": "Vague/uncertain"},
+    {"id": 197, "query": "the the the", "expected_type": "ambiguous", "description": "Stopwords only"},
+    {"id": 198, "query": "SIZE:XL COLOR:RED", "expected_type": "ambiguous", "description": "Filter syntax"},
+    {"id": 199, "query": "¿zapatos cómodos?", "expected_type": "product", "description": "Non-English"},
+    {"id": 200, "query": "shoes AND boots OR sandals", "expected_type": "product", "description": "Boolean syntax"}
+  ],
+
+  "search_relevance": [
+    {"id": 201, "query": "adidas running shoes", "expected_brand": "adidas", "expected_category": "shoes"},
+    {"id": 202, "query": "New Balance walking shoes", "expected_brand": "New Balance", "expected_category": "shoes"},
+    {"id": 203, "query": "Skechers slip-on comfort", "expected_brand": "Skechers", "expected_category": "shoes"},
+    {"id": 204, "query": "Calvin Klein underwear men", "expected_brand": "Calvin Klein", "expected_category": "underwear"},
+    {"id": 205, "query": "Columbia waterproof jacket", "expected_brand": "Columbia", "expected_category": "jacket"},
+    {"id": 206, "query": "Hanes white t-shirts", "expected_brand": "Hanes", "expected_category": "t-shirt"},
+    {"id": 207, "query": "Clarks dress shoes", "expected_brand": "Clarks", "expected_category": "shoes"},
+    {"id": 208, "query": "Levi's blue jeans", "expected_brand": "Levi's", "expected_category": "jeans"},
+    {"id": 209, "query": "ASICS running marathon", "expected_brand": "ASICS", "expected_category": "shoes"},
+    {"id": 210, "query": "Tommy Hilfiger polo shirt", "expected_brand": "Tommy Hilfiger", "expected_category": "shirt"},
+    {"id": 211, "query": "Under Armour athletic shorts", "expected_brand": "Under Armour", "expected_category": "shorts"},
+    {"id": 212, "query": "Dickies work pants", "expected_brand": "Dickies", "expected_category": "pants"},
+    {"id": 213, "query": "Amazon Essentials basics", "expected_brand": "Amazon Essentials", "expected_category": "basics"},
+    {"id": 214, "query": "Nautica polo", "expected_brand": "Nautica", "expected_category": "polo"},
+    {"id": 215, "query": "Disney kids clothes", "expected_brand": "Disney", "expected_category": "kids"},
+    {"id": 216, "query": "comfortable shoes under $40", "expected_price_max": 40, "expected_keywords": ["comfortable"]},
+    {"id": 217, "query": "running shoes between $50 and $100", "expected_price_min": 50, "expected_price_max": 100},
+    {"id": 218, "query": "dresses under $30", "expected_price_max": 30, "expected_category": "dress"},
+    {"id": 219, "query": "winter jacket under $80", "expected_price_max": 80, "expected_keywords": ["winter", "jacket"]},
+    {"id": 220, "query": "athletic wear under $25", "expected_price_max": 25, "expected_keywords": ["athletic"]},
+    {"id": 221, "query": "waterproof boots", "expected_keywords": ["waterproof", "boots"]},
+    {"id": 222, "query": "breathable summer shirt", "expected_keywords": ["breathable", "summer"]},
+    {"id": 223, "query": "lightweight running shoes", "expected_keywords": ["lightweight", "running"]},
+    {"id": 224, "query": "stretchy yoga pants", "expected_keywords": ["stretchy", "yoga"]},
+    {"id": 225, "query": "warm fleece jacket", "expected_keywords": ["warm", "fleece"]},
+    {"id": 226, "query": "formal black dress", "expected_keywords": ["formal", "black", "dress"]},
+    {"id": 227, "query": "casual sneakers white", "expected_keywords": ["casual", "sneakers", "white"]},
+    {"id": 228, "query": "kids shoes velcro", "expected_keywords": ["kids", "velcro"]},
+    {"id": 229, "query": "women's sandals arch support", "expected_keywords": ["women", "sandals", "arch"]},
+    {"id": 230, "query": "men's dress shoes leather", "expected_keywords": ["men", "dress", "leather"]}
+  ],
+
+  "llm_quality_scoring": [
+    {
+      "id": 231,
+      "query": "I need comfortable walking shoes for everyday use, budget around $50",
+      "type": "product_search",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 232,
+      "query": "Compare adidas and New Balance for running. Which is better for beginners?",
+      "type": "comparison",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 233,
+      "query": "What do reviews say about Skechers comfort level? Are they good for standing all day?",
+      "type": "experience",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 234,
+      "query": "Help me put together a business casual outfit for a job interview",
+      "type": "creative",
+      "quality_dimensions": ["relevance", "helpfulness", "creativity", "language_quality"]
+    },
+    {
+      "id": 235,
+      "query": "Show me the top-rated waterproof hiking boots with good ankle support",
+      "type": "product_search",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 236,
+      "query": "Is Columbia jacket worth the price? How does it compare to cheaper alternatives?",
+      "type": "experience",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 237,
+      "query": "What's the sizing like for Calvin Klein underwear? Does it run small?",
+      "type": "aspect",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 238,
+      "query": "Summer beach outfit recommendations for vacation",
+      "type": "creative",
+      "quality_dimensions": ["relevance", "helpfulness", "creativity", "language_quality"]
+    },
+    {
+      "id": 239,
+      "query": "Are there any common complaints about Clarks shoes? Durability issues?",
+      "type": "experience",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 240,
+      "query": "Best value running shoes for someone training for their first marathon",
+      "type": "product_search",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 241,
+      "query": "How breathable are Under Armour athletic shirts? Good for hot weather?",
+      "type": "aspect",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 242,
+      "query": "Wedding guest outfit ideas - semi-formal, outdoor summer wedding",
+      "type": "creative",
+      "quality_dimensions": ["relevance", "helpfulness", "creativity", "language_quality"]
+    },
+    {
+      "id": 243,
+      "query": "ASICS vs New Balance for flat feet - which has better arch support?",
+      "type": "comparison",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 244,
+      "query": "Kid-friendly shoes that are easy to put on but won't fall off",
+      "type": "product_search",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 245,
+      "query": "What are the most recent reviews saying about Levi's jeans quality?",
+      "type": "recency",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 246,
+      "query": "Gym outfit that's stylish but functional - need to look good after workout too",
+      "type": "creative",
+      "quality_dimensions": ["relevance", "helpfulness", "creativity", "language_quality"]
+    },
+    {
+      "id": 247,
+      "query": "How do Dickies work pants hold up for construction work? Need durability",
+      "type": "experience",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 248,
+      "query": "Tommy Hilfiger vs Nautica quality comparison - which brand lasts longer?",
+      "type": "comparison",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 249,
+      "query": "Comfortable heels for a night out - need to dance but not die",
+      "type": "product_search",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 250,
+      "query": "Amazon Essentials vs Goodthreads - which has better quality basics?",
+      "type": "comparison",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    },
+    {
+      "id": 251,
+      "query": "First day of school outfit for my teenager who wants to look cool",
+      "type": "creative",
+      "quality_dimensions": ["relevance", "helpfulness", "creativity", "language_quality"]
+    },
+    {
+      "id": 252,
+      "query": "What should I know before buying Hanes basics? Any sizing issues?",
+      "type": "experience",
+      "quality_dimensions": ["relevance", "helpfulness", "accuracy", "language_quality"]
+    }
+  ]
+}

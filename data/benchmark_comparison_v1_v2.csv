@@ -1,0 +1,48 @@
+Metric,V1 Benchmark,V2 Benchmark,Change,Notes
+Version,1.0,2.0,+1.0,Major update
+Total Queries,160,252,+92 (+57.5%),More comprehensive test set
+Query Types Tested,11,13,+2,Added recency and review_quality patterns
+Real Brands Used,No,Yes (15 brands),-,Amazon Essentials/Adidas/Nike/etc.
+
+Classification - Rule Based
+Accuracy,64.4%,56.0%,-8.4%,Harder test set in V2
+F1-Score,0.615,0.488,-0.127,More edge cases
+Avg Time (ms),1.7,1.5,-0.2,Consistent performance
+
+Classification - LLM Based
+Accuracy,94.4%,80.0%,-14.4%,V2 includes typos/slang challenges
+F1-Score,0.861,0.705,-0.156,More diverse queries
+Avg Time (ms),1156.5,357.4,-799.1,Improved LLM efficiency
+
+Classification - Hybrid (Final)
+Accuracy,97.8%,81.0%,-16.8%,V2 test set significantly harder
+F1-Score,0.906,0.719,-0.187,Room for improvement
+Avg Time (ms),1826.1,2779.1,+953.0,More processing for edge cases
+Correct/Total,88/90,81/100,-,Different test sizes
+
+Robustness Testing (V2 Only)
+Typo Handling,-,100.0%,-,25/25 queries handled
+Slang Handling,-,44.0%,-,11/25 queries handled
+Avg Typo Time (ms),-,3583.2,-,Higher due to spell checking
+Avg Slang Time (ms),-,3835.4,-,Requires semantic understanding
+
+Search Relevance (V2)
+MRR,-,0.859,-,Mean Reciprocal Rank
+NDCG@10,-,0.873,-,Normalized DCG at 10
+Precision@5,-,1.713,-,Precision at 5 results
+Avg Latency (ms),-,448.7,-,Search response time
+
+Multi-Intent (V1)
+Primary Intent Accuracy,100%,-,-,Archived V1 result
+Secondary Intent Accuracy,100%,-,-,Archived V1 result
+
+Context-Aware (V1)
+Query Type Accuracy,53.3%,-,-,Archived V1 result
+Refers to Previous,80.0%,-,-,Archived V1 result
+Context Resolution,86.7%,-,-,Archived V1 result
+
+Key Insights
+V2 Harder Test Set,V2 includes typos/slang/edge cases that V1 did not test,-,-
+Hybrid Still Best,Hybrid method outperforms others in both versions,-,-
+LLM Speed Improved,LLM-based classification 3x faster in V2,-,-
+Slang Challenge,44% slang handling indicates area for improvement,-,-

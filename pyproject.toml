@@ -1,0 +1,203 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amazon-rag-system"
+version = "1.0.0"
+description = "RAG-powered Amazon Product Chatbot with semantic search and LLM integration"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Utku Sayan", email = "utkusayan@example.com"}
+]
+keywords = [
+    "rag",
+    "retrieval-augmented-generation",
+    "chatbot",
+    "weaviate",
+    "openai",
+    "vector-search",
+    "semantic-search",
+    "nlp",
+    "amazon",
+    "product-search"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+dependencies = [
+    "weaviate-client>=4.4.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.65.0",
+    "colorama>=0.4.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+notebooks = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0",
+    "matplotlib>=3.7.0",
+    "pandas>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/utkusayan/amazon-rag-system"
+Repository = "https://github.com/utkusayan/amazon-rag-system.git"
+Documentation = "https://github.com/utkusayan/amazon-rag-system#readme"
+
+[project.scripts]
+amazon-rag = "scripts.chatbot:main"
+
+# ==============================================================================
+# SETUPTOOLS CONFIGURATION
+# ==============================================================================
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "config*"]
+exclude = ["tests*", "scripts*", "notebooks*", "docs*"]
+
+# ==============================================================================
+# PYTEST CONFIGURATION
+# ==============================================================================
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "-ra",
+    "--strict-markers",
+]
+markers = [
+    "unit: Unit tests (fast, no external dependencies)",
+    "integration: Integration tests (may require Weaviate/LLM)",
+    "slow: Slow running tests",
+    "requires_weaviate: Tests requiring Weaviate connection",
+    "requires_llm: Tests requiring LLM API key",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# ==============================================================================
+# COVERAGE CONFIGURATION
+# ==============================================================================
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+    "*/venv/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+show_missing = true
+
+# ==============================================================================
+# BLACK CONFIGURATION
+# ==============================================================================
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.hg
+    | \.mypy_cache
+    | \.tox
+    | \.venv
+    | venv
+    | _build
+    | buck-out
+    | build
+    | dist
+    | __pycache__
+)/
+'''
+
+# ==============================================================================
+# ISORT CONFIGURATION
+# ==============================================================================
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip = [".git", ".venv", "venv", "__pycache__", "build", "dist"]
+known_first_party = ["src", "config"]
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+
+# ==============================================================================
+# MYPY CONFIGURATION
+# ==============================================================================
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = [
+    "venv",
+    ".venv",
+    "__pycache__",
+    "tests",
+    "build",
+    "dist",
+]
+
+[[tool.mypy.overrides]]
+module = "weaviate.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "openai.*"
+ignore_missing_imports = true
+
+# ==============================================================================
+# FLAKE8 CONFIGURATION (via .flake8 file, not supported in pyproject.toml)
+# ==============================================================================
+# Note: flake8 doesn't support pyproject.toml natively
+# Create a .flake8 file for flake8 configuration

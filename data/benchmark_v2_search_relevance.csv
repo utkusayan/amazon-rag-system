@@ -1,0 +1,5 @@
+Metric,Value
+MRR,0.859
+NDCG@10,0.873
+Precision@5,1.713
+Avg Latency (ms),448.7

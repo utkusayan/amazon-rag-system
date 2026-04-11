@@ -1,0 +1,4 @@
+Method,Avg Time (ms),Min Time,Max Time,Avg Results,Success Rate
+BM25,6.0,0.0,23.7,10.0,20/20
+VECTOR,521.1,228.4,1781.0,10.0,20/20
+RRF,434.1,253.5,1341.4,10.0,20/20

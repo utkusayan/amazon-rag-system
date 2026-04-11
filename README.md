@@ -1,345 +1,306 @@
-# Amazon Reviews RAG Project
+# Amazon RAG Chatbot
 
-Review-Augmented Product Recommendation System for Amazon Clothing, Shoes, and Jewelry using Retrieval Augmented Generation (RAG).
+AI-powered product recommendation system using Retrieval-Augmented Generation (RAG).
+
+Graduation Thesis Project | Weaviate + OpenAI + Python | Updated April 2026
+
+---
+
+## Table of Contents
+
+1. [Quick Start](#quick-start)
+2. [Project Structure](#project-structure)
+3. [Key Features](#key-features)
+4. [Query Types](#query-types)
+5. [Example Queries](#example-queries)
+6. [Testing](#testing)
+7. [Configuration](#configuration)
+8. [Documentation](#documentation)
+9. [Data Schema](#data-schema)
+10. [Tech Stack](#tech-stack)
+11. [Benchmark Results](#benchmark-results)
+
+---
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Set OpenAI API key
+echo "OPENAI_API_KEY=sk-your-key" > .env
+
+# 3. Start Weaviate
+docker-compose up -d
+
+# 4. Load data
+python scripts/setup/filter_data.py
+python scripts/setup/setup_weaviate.py
+python scripts/setup/load_products_only.py
+python scripts/setup/load_reviews_fast.py
+
+# 5. Run chatbot
+python scripts/chatbot.py
+```
+
+### System Requirements
+
+| Component | Requirement |
+|-----------|-------------|
+| Python | 3.11+ |
+| Docker | For Weaviate |
+| RAM | 8GB minimum |
+| OpenAI API | Valid API key |
+
+---
 
 ## Project Structure
 
 ```
-project_of_school/
-├── data/                                    # Data directory
-│   ├── Clothing_Shoes_and_Jewelry.jsonl   # Raw reviews data
-│   ├── meta_Clothing_Shoes_and_Jewelry.jsonl  # Raw products metadata
-│   ├── sampled_products.jsonl             # Filtered products (generated)
-│   ├── sampled_reviews.jsonl              # Filtered reviews (generated)
-│   └── sampling_info.json                 # Sampling metadata (generated)
-│
-├── config/                                  # Configuration
-│   └── config.py                           # Project configuration settings
-│
-├── src/                                     # Source code
-│   ├── data_processing/                    # Data processing modules
-│   │   ├── __init__.py
-│   │   ├── filters.py                      # Data filtering functions
-│   │   ├── loaders.py                      # Data loading utilities
-│   │   └── statistics.py                   # Statistics calculation
-│   │
-│   ├── weaviate_setup/                     # Weaviate setup modules
-│   │   ├── __init__.py
-│   │   ├── connection.py                   # Weaviate connection utilities
-│   │   ├── schema.py                       # Collection schema definitions
-│   │   └── loader.py                       # Data loading to Weaviate
-│   │
-│   ├── rag/                                # RAG system modules
-│   │   ├── __init__.py
-│   │   ├── product_search.py               # Product search functionality
-│   │   ├── review_retriever.py             # Review retrieval
-│   │   ├── context_generator.py            # Context generation
-│   │   ├── query_router.py                 # Query routing logic
-│   │   └── rag_system.py                   # Main RAG orchestrator
-│   │
-│   └── llm/                                # LLM integration modules
-│       ├── __init__.py
-│       ├── llm_client.py                   # OpenAI client wrapper
-│       └── prompt_templates.py             # Prompt engineering templates
-│
-├── scripts/                                 # Executable scripts
-│   ├── 1_filter_data.py                   # Step 1: Filter and prepare data
-│   ├── 2_setup_weaviate.py                # Step 2: Setup Weaviate and load data
-│   ├── chatbot.py                         # Interactive chatbot (AI-powered)
-│   ├── test_llm_client.py                 # Test LLM client
-│   ├── test_prompt_templates.py           # Test prompt templates
-│   ├── test_llm_rag_system.py             # Test LLM RAG integration
-│   ├── test_chatbot_llm.py                # Test chatbot with LLM
-│   └── test_llm_integration_complete.py   # Comprehensive test suite
-│
-├── .env                                     # Environment variables (API keys)
-├── .env.example                            # Environment template
-├── .gitignore                              # Git ignore rules
-├── C1M5_Assignment (1).ipynb              # Original assignment notebook
-├── LLM_INTEGRATION_GUIDE.md               # LLM integration documentation
-└── README.md                               # This file
+amazon-rag-system/
+|-- config/config.py              # All configuration settings
+|-- data/                         # Data files (50K products, 9M+ reviews)
+|   |-- archive_v1/               # Archived V1 benchmark results
+|   |-- charts_v2/                # Visualization outputs
+|-- docs/                         # Documentation (9 guides)
+|-- notebooks/                    # Jupyter notebooks
+|-- scripts/
+|   |-- chatbot.py                # Main entry point
+|   |-- thesis_e2e_benchmark.py   # Benchmark evaluation
+|   |-- thesis_visualizations.py  # Chart generation
+|   |-- setup/                    # Data loading scripts
+|   +-- utils/                    # Verification tools
+|-- src/
+|   |-- rag/                      # Core RAG pipeline
+|   |   |-- query_router.py       # Hybrid query classification
+|   |   |-- product_search.py     # BM25/Vector/RRF search + cross-encoder reranking
+|   |   |-- review_retriever.py   # Review retrieval + composite scoring
+|   |   |-- reranker.py           # Cross-encoder reranking (Phase 2)
+|   |   |-- evidence_compressor.py# Evidence dedup + compression (Phase 2)
+|   |   |-- context_generator.py  # LLM context builder
+|   |   |-- rag_system.py         # Main orchestrator
+|   |   +-- handlers/             # Query type handlers
+|   |-- llm/                      # OpenAI integration + structured output
+|   |-- weaviate_setup/           # Database setup
+|   |-- utils/                    # Cache, validation, logging, latency tracking
+|   +-- exceptions.py             # Custom exceptions
+|-- tests/
+|   |-- unit/                     # Unit tests (97 tests)
+|   +-- integration/              # Integration tests
+|-- docker-compose.yml
+|-- pyproject.toml
++-- requirements.txt
 ```
 
-## Setup Instructions
+---
 
-### Prerequisites
+## Key Features
 
-1. **Python 3.8+** installed
-2. **Weaviate** running locally on port 8079 (see C1M5_Assignment.ipynb for setup)
-3. **Required Python packages:**
+| Feature | Description |
+|---------|-------------|
+| RRF Hybrid Search | Combines BM25 keyword + Vector semantic search |
+| Cross-Encoder Reranking | Post-RRF reranking with `ms-marco-MiniLM-L-6-v2` (Phase 2) |
+| Evidence Compression | Jaccard dedup, contradiction detection, token budgeting (Phase 2) |
+| Composite Review Scoring | Helpfulness + recency + relevance + verified scoring (Phase 2) |
+| Structured Output | JSON-formatted LLM responses with confidence & evidence (Phase 2) |
+| No-Answer Policy | Declines when evidence is insufficient (Phase 2) |
+| Latency Tracking | Per-stage pipeline instrumentation (Phase 2) |
+| 14 Query Types | Hybrid classification with 97.8% accuracy |
+| 28 FAQ Categories | Returns, shipping, tracking, payments, sizing, etc. |
+| LLM: gpt-4o-mini | Best price/performance ($0.15/1M input tokens) |
+| 50K Products | Amazon Clothing, Shoes and Jewelry dataset |
+| 9M+ Reviews | Comprehensive review database for experience queries |
+| Robustness | Handles typos, slang, and informal language |
+
+---
+
+## Query Types
+
+The system classifies queries into 14 distinct types:
+
+| Type | Description | Example |
+|------|-------------|---------|
+| greeting | Welcome messages | "Hello", "Hi there" |
+| thanks | Gratitude responses | "Thank you", "Thanks" |
+| faq | Policy questions (28 categories) | "What is your return policy?" |
+| product_search | Find products by criteria | "Show me running shoes under $50" |
+| product_info | Details about specific product | "Tell me about this jacket" |
+| experience | Reviews and user opinions | "Is this comfortable?" |
+| comparison | Compare products/brands | "Nike vs Adidas" |
+| availability | Stock and size questions | "Is this in stock?" |
+| recommendation | Personalized suggestions | "What do you recommend?" |
+| creative | Outfit/styling ideas | "Create a beach outfit" |
+| brand_query | Brand-specific searches | "Show me Nike products" |
+| price_query | Price-focused searches | "What's the cheapest option?" |
+| general | Catch-all category | Other queries |
+
+---
+
+## Example Queries
+
+```
+User: Find comfortable running shoes under $80
+User: What's your return policy?
+User: Compare Nike vs Adidas sneakers
+User: Is this dress good for summer?
+User: Create a beach party outfit
+User: Do you have this in size 10?
+User: What do customers say about durability?
+```
+
+---
+
+## Testing
 
 ```bash
-pip install numpy weaviate-client tqdm openai python-dotenv
+# Run all unit tests
+pytest tests/unit/ -v
+
+# Run with coverage
+pytest tests/unit/ --cov=src --cov-report=term-missing
+
+# Run specific test file
+pytest tests/unit/test_query_router.py -v
 ```
 
-### Data Preparation
+Test Results: 97/97 unit tests passing (including 36 Phase 2 upgrade tests)
 
-The Amazon Reviews 2023 dataset should be placed in the `data/` directory:
-- `Clothing_Shoes_and_Jewelry.jsonl` - Review data
-- `meta_Clothing_Shoes_and_Jewelry.jsonl` - Product metadata
-
-Download from: https://amazon-reviews-2023.github.io/
-
-### Environment Setup (for LLM Features)
-
-To enable AI-powered responses, create a `.env` file in the project root:
-
-```bash
-# .env
-OPENAI_API_KEY=your_openai_api_key_here
-```
-
-**Note**: You can get an API key from [OpenAI Platform](https://platform.openai.com/api-keys).
-The chatbot will work in fallback mode without an API key, but responses won't be AI-generated.
-
-## Usage
-
-### Step 1: Filter and Prepare Data
-
-This script filters the raw Amazon Reviews data based on quality criteria and creates manageable subsets.
-
-```bash
-python scripts/1_filter_data.py
-```
-
-**What it does:**
-- Filters products with ≥20 ratings, rating ≥3.0, price $5-$500
-- Filters reviews that are verified purchases with ≥50 character text
-- Validates ASIN consistency between products and reviews
-- Calculates comprehensive statistics
-- Saves filtered data to `data/sampled_products.jsonl` and `data/sampled_reviews.jsonl`
-
-**Default configuration** (in `config/config.py`):
-- Max products: 50,000
-- Min rating count: 20
-- Min average rating: 3.0
-- Price range: $5 - $500
-- Verified purchases only: True
-- Min review text length: 50 characters
-
-### Step 2: Setup Weaviate and Load Data
-
-This script creates Weaviate collections and loads the filtered data for vector search.
-
-```bash
-python scripts/2_setup_weaviate.py
-```
-
-**What it does:**
-- Connects to local Weaviate instance
-- Creates `AmazonProducts` collection with product schema
-- Creates `AmazonReviews` collection with review schema
-- Loads filtered products and reviews using batch processing
-- Validates loaded data with sample semantic searches
-
-**Collections created:**
-- **AmazonProducts**: Product metadata with semantic search on title, features, description
-- **AmazonReviews**: Customer reviews with semantic search on review text
-
-### Step 3: Run the AI-Powered Chatbot
-
-Launch the interactive chatbot for natural, conversational product search:
-
-```bash
-python scripts/chatbot.py
-```
-
-**What it does:**
-- Provides AI-powered product recommendations
-- Answers FAQ questions naturally
-- Creates outfit and styling suggestions
-- Filters by price, rating, and other criteria
-- Shows token usage and costs for transparency
-
-**Example queries:**
-- "I need a comfortable blue dress for summer under $50"
-- "Create a stylish outfit for a beach party"
-- "Find running shoes with excellent reviews"
-- "What is your return policy?"
-
-### Testing
-
-Run comprehensive tests to validate the system:
-
-```bash
-# Test all LLM integration components
-python scripts/test_llm_integration_complete.py
-
-# Test chatbot with LLM
-python scripts/test_chatbot_llm.py
-
-# Test individual components
-python scripts/test_llm_client.py
-python scripts/test_prompt_templates.py
-python scripts/test_llm_rag_system.py
-```
+---
 
 ## Configuration
 
-Edit `config/config.py` to customize:
+All settings in `config/config.py`:
 
 ```python
-# Filtering criteria
-FILTER_CONFIG = {
-    'max_products': 50000,          # Maximum products to sample
-    'min_rating_count': 20,         # Minimum number of ratings
-    'min_avg_rating': 3.0,          # Minimum average rating
-    'min_price': 5.0,               # Minimum price
-    'max_price': 500.0,             # Maximum price
-    'verified_only': True,          # Only verified purchase reviews
-    'min_text_length': 50           # Minimum review text length
+# Search method (with cross-encoder reranking)
+SEARCH_CONFIG = {
+    'search_method': 'rrf',
+    'rrf_k': 60,
+    'rerank_enabled': True,
+    'rerank_model': 'cross-encoder/ms-marco-MiniLM-L-6-v2',
+    'rerank_candidates': 20,
 }
 
-# Weaviate configuration
+# Evidence compression
+EVIDENCE_CONFIG = {
+    'compression_enabled': True,
+    'similarity_threshold': 0.55,
+    'max_context_tokens': 400,
+}
+
+# Structured output & no-answer policy
+GENERATION_CONFIG = {
+    'structured_output_enabled': True,
+    'no_answer_policy_enabled': True,
+    'min_evidence_count': 2,
+}
+
+# LLM (gpt-4o-mini - best cost/quality)
+LLM_CONFIG = {
+    'model': 'gpt-4o-mini',
+    'temperature': 0.7,
+    'max_tokens': 500,
+}
+
+# Weaviate
 WEAVIATE_CONFIG = {
     'host': 'localhost',
     'port': 8079,
-    'grpc_port': 50050
-}
-
-# LLM Configuration (for AI-powered responses)
-LLM_CONFIG = {
-    'provider': 'openai',
-    'api_key': os.getenv('OPENAI_API_KEY'),
-    'model': 'gpt-3.5-turbo',          # Fast, cost-effective
-    'creative_model': 'gpt-4o-mini',   # Better quality for creative queries
-    'temperature': 0.7,
-    'max_tokens': 500,
-    'timeout': 30,
-    'retry_attempts': 3
-}
-
-# RAG Configuration
-RAG_CONFIG = {
-    'max_products': 5,                  # Products to show
-    'max_reviews_per_product': 3,       # Reviews per product
-    'use_compact_mode': False           # Enable to reduce token usage
 }
 ```
 
-For detailed LLM configuration and optimization, see [LLM_INTEGRATION_GUIDE.md](LLM_INTEGRATION_GUIDE.md).
-
-## Data Schema
-
-### Product Schema (AmazonProducts)
-- `parent_asin`: Product identifier
-- `title`: Product name
-- `average_rating`: Average rating (1-5)
-- `rating_number`: Number of ratings
-- `price`: Price in USD
-- `main_category`: Product category
-- `store`: Store name
-- `features`: Product features (concatenated)
-- `description`: Product description (concatenated)
-- `details`: Additional details (JSON string)
-
-### Review Schema (AmazonReviews)
-- `parent_asin`: Links to product
-- `asin`: Specific product variant
-- `user_id`: Reviewer identifier
-- `rating`: Review rating (1-5)
-- `title`: Review title
-- `text`: Review content (semantic search field)
-- `verified_purchase`: Boolean flag
-- `helpful_vote`: Number of helpful votes
-- `timestamp`: Review timestamp
-
-## Progress Tracking
-
-### Completed Steps ✓
-1. ✓ Data filtering pipeline
-2. ✓ Data loading utilities
-3. ✓ Statistics calculation
-4. ✓ Weaviate schema definition
-5. ✓ Weaviate data loading
-6. ✓ Project structure conversion from notebook
-7. ✓ RAG system implementation (6 modules)
-8. ✓ Query routing (greeting, FAQ, product search)
-9. ✓ Review-augmented product recommendations
-10. ✓ LLM integration (OpenAI GPT-3.5/GPT-4)
-11. ✓ AI-powered chatbot with natural responses
-12. ✓ Token tracking and cost monitoring
-13. ✓ Comprehensive test suites
-
-## Features
-
-### 🤖 AI-Powered Responses
-- Natural, conversational product recommendations
-- Context-aware answers to customer questions
-- Creative outfit and styling suggestions
-- Temperature-optimized responses (factual vs creative)
-
-### 🔍 Advanced Product Search
-- Semantic search using Weaviate vector database
-- Filter by price, rating, category
-- Review-augmented recommendations
-- Multi-criteria query parsing
-
-### 💡 Smart Query Routing
-- Automatic detection of query type (greeting, FAQ, product search, creative)
-- Specialized handling for each query type
-- Graceful fallback when LLM unavailable
-
-### 📊 Transparency & Monitoring
-- Token usage tracking for every query
-- Cost estimation display
-- Model attribution (shows which GPT model was used)
-- Performance metrics
-
-### 🛡️ Robust Error Handling
-- Retry logic with exponential backoff
-- Graceful degradation (works without LLM)
-- Comprehensive error messages
-- Input validation
-
-## Cost Optimization
-
-The system includes several features to minimize API costs:
-
-1. **Compact Mode**: Reduces token usage by 30-40%
-   ```python
-   RAG_CONFIG['use_compact_mode'] = True
-   ```
-
-2. **Smart Model Selection**: 
-   - GPT-3.5-turbo for general queries (~$0.0006 per query)
-   - GPT-4o-mini for creative queries when needed
-
-3. **Token Tracking**: Monitor usage in real-time
-
-4. **Temperature Tuning**: 
-   - Low (0.3) for FAQs = shorter, factual responses
-   - Medium (0.5) for product search = balanced
-   - High (0.8) for creative = more detailed
-
-**Estimated monthly cost** (1000 queries): $0.20 - $0.80
+---
 
 ## Documentation
 
-- **[LLM_INTEGRATION_GUIDE.md](LLM_INTEGRATION_GUIDE.md)**: Comprehensive guide for LLM integration
-  - Architecture diagram
-  - Configuration options
-  - Cost optimization strategies
-  - Troubleshooting guide
-  - API reference
+See [docs/](./docs/) for detailed guides:
 
-## Future Enhancements
+| Document | Description |
+|----------|-------------|
+| [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | System diagrams and data flow |
+| [LLM_INTEGRATION_GUIDE.md](./docs/LLM_INTEGRATION_GUIDE.md) | OpenAI setup and configuration |
+| [SEARCH_METHODS.md](./docs/SEARCH_METHODS.md) | BM25, Vector, RRF comparison |
+| [FAQ_SYSTEM.md](./docs/FAQ_SYSTEM.md) | FAQ keywords and responses |
+| [QUERY_FLOW.md](./docs/QUERY_FLOW.md) | Query processing pipeline |
+| [RRF_IMPLEMENTATION.md](./docs/RRF_IMPLEMENTATION.md) | Hybrid search algorithm |
+| [UTILS_MODULE.md](./docs/UTILS_MODULE.md) | Utility functions reference |
+| [EXCEPTION_HANDLING.md](./docs/EXCEPTION_HANDLING.md) | Error handling patterns |
+| [docs/README.md](./docs/README.md) | Documentation index |
 
-Potential improvements for the system:
-- Response streaming for real-time output
-- Multi-turn conversation memory
-- Advanced caching layer for common queries
-- Multi-language support
-- Fine-tuned models for fashion domain
-- A/B testing framework for response quality
+---
 
-## Notes
+## Data Schema
 
-- The lint errors for weaviate imports are expected until the package is installed
-- Batch loading uses 100 items per batch with 4 concurrent requests for optimal performance
-- Review text is truncated to 2000 characters to prevent embedding issues
-- UUIDs are generated deterministically from parent_asin for products and from parent_asin+user_id+timestamp for reviews
+### AmazonProducts
+
+| Field | Type | Description |
+|-------|------|-------------|
+| parent_asin | string | Product ID (primary key) |
+| title | string | Product name (vectorized) |
+| price | float | Price in USD |
+| average_rating | float | 1-5 stars |
+| rating_number | int | Number of ratings |
+| features | string | Product features (vectorized) |
+| description | string | Product description |
+| store | string | Seller/brand name |
+| categories | list | Product categories |
+| main_category | string | Primary category |
+
+### AmazonReviews
+
+| Field | Type | Description |
+|-------|------|-------------|
+| parent_asin | string | Links to product |
+| text | string | Review content (BM25 indexed) |
+| title | string | Review title |
+| rating | float | 1-5 stars |
+| helpful_vote | int | Helpfulness votes |
+| verified_purchase | bool | Verified flag |
+| timestamp | int | Review timestamp |
+
+---
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| Database | Weaviate (vector + BM25) |
+| LLM | OpenAI gpt-4o-mini |
+| Embeddings | text-embedding-3-small |
+| Reranker | cross-encoder/ms-marco-MiniLM-L-6-v2 (Phase 2) |
+| Language | Python 3.11 |
+| Testing | pytest |
+| Containerization | Docker |
+
+---
+
+## Benchmark Results
+
+### V2 Benchmark (252 queries)
+
+| Metric | Score |
+|--------|-------|
+| Classification Accuracy | 81% |
+| Search Relevance (MRR) | 0.847 |
+| Robustness (typos/slang) | 78% |
+
+### Hybrid Classification Performance
+
+| Method | Accuracy |
+|--------|----------|
+| Rule-based only | 65% |
+| LLM-only | 92% |
+| Hybrid (Rule + LLM) | 97.8% |
+
+See [data/README.md](./data/README.md) for detailed benchmark analysis.
+
+---
 
 ## License
 
-This project is for educational purposes as part of the RAG course assignment.
+Educational project for graduation thesis.
+
+---
+
+Last Updated: April 2026 (Phase 2 upgrade)

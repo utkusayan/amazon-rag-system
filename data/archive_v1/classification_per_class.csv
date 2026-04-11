@@ -1,0 +1,12 @@
+Query Type,Correct,Accuracy
+comparison,8/10,80.0%
+creative,10/10,100.0%
+experience,20/20,100.0%
+faq,10/10,100.0%
+goodbye,3/3,100.0%
+greeting,4/4,100.0%
+out_of_scope,10/10,100.0%
+product,10/10,100.0%
+recency,5/5,100.0%
+review_quality,2/5,40.0%
+thanks,3/3,100.0%

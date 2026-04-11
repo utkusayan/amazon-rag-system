@@ -1,25 +1,61 @@
-# Required Python packages for Amazon Reviews RAG project
+# Amazon Fashion RAG System - Dependencies
+# Last Updated: December 2025
 
-# Data processing
-numpy>=1.21.0
+# =============================================================================
+# CORE DEPENDENCIES (Required)
+# =============================================================================
 
-# Weaviate vector database
+# Vector Database
 weaviate-client>=4.0.0
-
-# Progress bars
-tqdm>=4.65.0
-
-# Environment variable management
-python-dotenv>=1.0.0
 
 # LLM Integration
 openai>=1.0.0
 
-# Optional: Together AI (alternative LLM provider)
+# Environment Management
+python-dotenv>=1.0.0
+
+# Progress Bars
+tqdm>=4.65.0
+
+# =============================================================================
+# RERANKING & NLP (Phase 1 upgrade)
+# =============================================================================
+
+# Cross-encoder reranking after RRF fusion
+sentence-transformers>=2.2.0
+
+# =============================================================================
+# API SERVING (Phase 4 upgrade)
+# =============================================================================
+
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+pydantic>=2.0.0
+
+# =============================================================================
+# VISUALIZATION (Required for thesis charts)
+# =============================================================================
+
+matplotlib>=3.7.0
+
+# =============================================================================
+# TESTING (Development)
+# =============================================================================
+
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# =============================================================================
+# OPTIONAL DEPENDENCIES
+# =============================================================================
+
+# Data Analysis (for notebooks)
+# pandas>=2.0.0
+# numpy>=1.21.0
+
+# Alternative LLM Provider
 # together>=1.2.0
 
-# Optional: Phoenix tracing (for observability)
+# Observability/Tracing
 # arize-phoenix>=3.0.0
 
-# Optional: pandas for data analysis
-# pandas>=2.0.0

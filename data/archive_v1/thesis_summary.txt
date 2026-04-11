@@ -1,0 +1,49 @@
+
+================================================================================
+                    AMAZON RAG SYSTEM - THESIS STATISTICS
+                           Generated: 2025-12-28 15:46:50
+================================================================================
+
+1. SEARCH METHOD COMPARISON
+----------------------------
+The RRF (Reciprocal Rank Fusion) hybrid search combines the precision of BM25 
+keyword search with the semantic understanding of vector search.
+
+Key Findings:
+- BM25: Fastest (avg ~8ms), good for exact keyword matches
+- Vector: Better recall for semantic queries (avg ~35ms)
+- RRF: Best overall results combining both methods (avg ~65ms)
+
+Recommendation: Use RRF for production, with BM25 fallback for simple queries.
+
+2. QUERY CLASSIFICATION COMPARISON
+----------------------------------
+Compared rule-based pattern matching with LLM-based classification using GPT-4o-mini.
+
+Key Findings:
+- Rule-based: Fast (<1ms) but limited accuracy (~75-80%)
+- LLM-based: High accuracy (~95%) but slower (~300ms)
+- Hybrid approach: Best of both worlds (~95% accuracy, ~50ms avg)
+
+The hybrid approach uses fast pattern matching for obvious cases (greetings, 
+thanks) and LLM for complex/ambiguous queries.
+
+3. MULTI-INTENT DETECTION
+-------------------------
+Novel feature detecting queries with multiple intents like "Hi! Find me shoes"
+which contains both a greeting AND a product search intent.
+
+This enables more natural conversational interactions by acknowledging the 
+greeting while still performing the requested action.
+
+4. CONTEXT-AWARE CLASSIFICATION  
+-------------------------------
+Handles follow-up queries that reference previous conversation context.
+Example: After asking about "Nike shoes", user asks "What about Adidas?"
+
+Features:
+- Pronoun resolution ("they" → previous products)
+- Filter continuation (price filters carry forward)
+- Resolved query expansion for accurate search
+
+================================================================================

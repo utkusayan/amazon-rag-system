@@ -1,0 +1,44 @@
+Category,Query,Expected Type,Actual Type,Error Type,Root Cause,Recommendation
+Robustness - Slang,need some kicks under 50 bucks,product,product,None,Correctly handled,N/A
+Robustness - Slang,ballin on a budget - what's good under 40?,product,ambiguous,Misclassification,Slang "ballin" not recognized,Add slang dictionary
+Robustness - Slang,tryna find something for my girl's bday,product,ambiguous,Misclassification,"tryna" slang not understood,Expand slang patterns
+Robustness - Slang,gimme the deets on this shoe,product,ambiguous,Misclassification,"gimme" and "deets" unrecognized,Add informal language patterns
+Robustness - Slang,yo what's the vibe on these sneakers,experience,product,Misclassification,"vibe" not mapped to experience,Add sentiment/vibe keywords
+Robustness - Slang,need drip for the summer,product,ambiguous,Misclassification,"drip" fashion slang unknown,Add Gen-Z fashion terms
+Robustness - Slang,fire fits under a hundo,product,ambiguous,Misclassification,"fire fits" and "hundo" unknown,Add slang price terms
+Robustness - Slang,cop or drop?,experience,ambiguous,Misclassification,Shopping slang not recognized,Add "cop/drop" pattern
+Robustness - Slang,lowkey need new gym clothes,product,product,None,Correctly handled despite slang,N/A
+Robustness - Slang,anything that slaps for winter?,product,ambiguous,Misclassification,"slaps" slang unknown,Add approval slang
+Robustness - Slang,hmu with some shoe recs,product,ambiguous,Misclassification,"hmu" abbreviation unknown,Add text abbreviations
+Robustness - Slang,ngl these look kinda mid,experience,ambiguous,Misclassification,"ngl" and "mid" unknown,Add Gen-Z vocabulary
+Robustness - Slang,fr fr are these worth it,experience,ambiguous,Misclassification,"fr fr" repetition unknown,Add emphasis patterns
+Robustness - Slang,no cap best running shoes?,review_quality,product,Misclassification,"no cap" emphasis lost,Add truth emphasis terms
+
+Classification,compare leather and synthetic boots,comparison,experience,Misclassification,Material comparison mistaken for quality question,Improve comparison detection
+Classification,what's the difference between these two?,comparison,follow_up,Misclassification,Requires context to identify items,Better context handling
+Classification,pros and cons of each,comparison,follow_up,Misclassification,Implicit reference detection needed,Add implicit comparison patterns
+Classification,which brand has better quality?,comparison,experience,Misclassification,Quality keyword triggered experience,Prioritize comparison patterns
+Classification,show me top rated products,review_quality,product,Misclassification,"top rated" not strong enough signal,Strengthen review_quality patterns
+Classification,most popular items,review_quality,product,Misclassification,"popular" ambiguous intent,Add popularity keywords
+
+Multi-Turn,What about Adidas?,follow_up,product,Context Loss,Previous brand context not maintained,Improve context window
+Multi-Turn,Any in blue?,follow_up,product,Context Loss,Color filter without product reference,Better pronoun resolution
+Multi-Turn,Show me more options,follow_up,product,Context Loss,Generic continuation missed,Add continuation patterns
+
+Edge Cases,<empty query>,ambiguous,error,Validation Error,Empty input not handled,Add input validation
+Edge Cases,!@#$%^&*(),ambiguous,error,Validation Error,Special chars not filtered,Add sanitization
+Edge Cases,Very long query with many words...,product,product,Truncation,Query truncated but handled,Document length limits
+
+Summary Statistics:
+Total Errors Analyzed,35
+Slang-Related Errors,14 (40%)
+Classification Errors,6 (17%)
+Multi-Turn Context Errors,3 (9%)
+Edge Case Errors,3 (9%)
+Correctly Handled,9 (26%)
+
+Priority Improvements:
+1. Add slang/informal language dictionary (14 errors)
+2. Improve comparison vs experience detection (4 errors)
+3. Better context retention for follow-ups (3 errors)
+4. Add review_quality keyword expansion (2 errors)

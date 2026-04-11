@@ -260,3 +260,142 @@ def build_compact_context(
     final_tokens = estimate_token_count(final_context)
     
     return final_context, final_tokens
+
+
+def build_review_focused_context(
+    reviews: List[Dict[str, Any]],
+    products: List[Dict[str, Any]],
+    reviews_by_product: Dict[str, List[Dict[str, Any]]],
+    query_type: str = 'experience',
+    detected_aspect: str = None,
+    max_reviews_total: int = 15,
+    max_review_length: int = 200
+) -> str:
+    """
+    Build context emphasizing customer reviews for experience queries.
+    
+    This context format prioritizes review content over product details,
+    suitable for queries like "Is it comfortable?", "Does it run small?",
+    "How's the quality?", "Is it durable?"
+    
+    Args:
+        reviews: List of relevant reviews (already searched/sorted)
+        products: List of products corresponding to reviews
+        reviews_by_product: Dictionary mapping ASIN to reviews
+        query_type: 'experience' (covers all attribute questions)
+        detected_aspect: Specific aspect if detected (comfort, fit, durability, etc.)
+        max_reviews_total: Maximum total reviews to include
+        max_review_length: Maximum characters per review text
+    
+    Returns:
+        Formatted context string emphasizing reviews
+    """
+    context_parts = []
+    
+    # Header based on detected aspect
+    if detected_aspect:
+        context_parts.append(f"=== Customer Feedback on {detected_aspect.upper()} ===")
+        context_parts.append(f"Showing reviews that mention {detected_aspect}.\n")
+    else:
+        context_parts.append("=== Customer Experiences ===")
+        context_parts.append("Based on verified customer reviews:\n")
+    
+    # Build product sections with their reviews
+    reviews_shown = 0
+    
+    for product in products:
+        if reviews_shown >= max_reviews_total:
+            break
+        
+        asin = product.get('parent_asin')
+        product_reviews = reviews_by_product.get(asin, [])
+        
+        if not product_reviews:
+            continue
+        
+        # Product header (brief)
+        context_parts.append(f"\n--- {product.get('title', 'Unknown')[:60]}... ---")
+        context_parts.append(f"${product.get('price', 0):.2f} | {product.get('average_rating', 'N/A')}★ overall")
+        context_parts.append(f"ID: {asin}")
+        
+        # Reviews for this product
+        context_parts.append("Customer Reviews:")
+        
+        for i, review in enumerate(product_reviews[:5], 1):  # Max 5 per product
+            if reviews_shown >= max_reviews_total:
+                break
+            
+            rating = review.get('rating', 'N/A')
+            text = review.get('text', '')
+            if len(text) > max_review_length:
+                text = text[:max_review_length] + "..."
+            
+            verified = " [Verified]" if review.get('verified_purchase') else ""
+            helpful = review.get('helpful_vote', 0)
+            helpful_text = f" ({helpful} helpful)" if helpful > 0 else ""
+            
+            context_parts.append(f"  • {rating}★{verified}{helpful_text}: \"{text}\"")
+            reviews_shown += 1
+        
+        context_parts.append("")  # Empty line between products
+    
+    return "\n".join(context_parts)
+
+
+def build_aspect_summary_context(
+    aspect: str,
+    products: List[Dict[str, Any]],
+    reviews_by_product: Dict[str, List[Dict[str, Any]]],
+    max_products: int = 3
+) -> str:
+    """
+    Build a summarized context for aspect-specific queries.
+    
+    Groups feedback by aspect sentiment (positive/negative) for easier LLM processing.
+    
+    Args:
+        aspect: The aspect being queried (comfort, fit, durability, etc.)
+        products: List of products
+        reviews_by_product: Reviews grouped by product ASIN
+        max_products: Maximum products to include
+    
+    Returns:
+        Formatted context with aspect-focused summary
+    """
+    context_parts = []
+    context_parts.append(f"=== {aspect.upper()} Analysis ===\n")
+    
+    for i, product in enumerate(products[:max_products], 1):
+        asin = product.get('parent_asin')
+        reviews = reviews_by_product.get(asin, [])
+        
+        if not reviews:
+            continue
+        
+        context_parts.append(f"Product {i}: {product.get('title', 'Unknown')[:50]}...")
+        context_parts.append(f"Price: ${product.get('price', 0):.2f} | Rating: {product.get('average_rating', 'N/A')}★")
+        
+        # Separate positive and negative feedback
+        positive_feedback = []
+        negative_feedback = []
+        
+        for review in reviews[:5]:
+            text = review.get('text', '')[:150]
+            rating = review.get('rating', 3)
+            
+            if rating >= 4:
+                positive_feedback.append(f"  + \"{text}...\" ({rating}★)")
+            else:
+                negative_feedback.append(f"  - \"{text}...\" ({rating}★)")
+        
+        if positive_feedback:
+            context_parts.append(f"\nPositive on {aspect}:")
+            context_parts.extend(positive_feedback[:2])
+        
+        if negative_feedback:
+            context_parts.append(f"\nNegative on {aspect}:")
+            context_parts.extend(negative_feedback[:2])
+        
+        context_parts.append("")
+    
+    return "\n".join(context_parts)

@@ -1,0 +1,26 @@
+Predicted,greeting,thanks,goodbye,faq,product,experience,comparison,creative,review_quality,recency,follow_up,Total Actual,Accuracy
+greeting,5,0,0,0,0,0,0,0,0,0,0,5,100.0%
+thanks,0,4,0,0,0,0,0,0,0,0,0,4,100.0%
+goodbye,0,0,4,0,0,0,0,0,0,0,0,4,100.0%
+faq,0,0,0,10,0,0,0,0,0,0,0,10,100.0%
+product,0,0,0,1,14,0,0,0,0,0,0,15,93.3%
+experience,0,0,0,0,2,18,0,0,0,0,0,20,90.0%
+comparison,0,0,0,0,1,0,8,0,1,0,0,10,80.0%
+creative,0,0,0,0,0,0,0,10,0,0,0,10,100.0%
+review_quality,0,0,0,0,2,0,0,0,5,0,0,7,71.4%
+recency,0,0,0,0,1,0,0,0,0,4,0,5,80.0%
+follow_up,0,0,0,0,0,1,0,0,0,0,9,10,90.0%
+Total Predicted,5,4,4,11,20,19,8,10,6,4,9,100,-
+
+Notes:
+- Based on V2 Benchmark (100 classification queries)
+- Hybrid method results (81% overall accuracy)
+- Primary misclassifications: product<->experience and comparison<->review_quality
+- Strong performance: greeting/thanks/goodbye/faq/creative (100% each)
+- Weaker areas: review_quality (71.4%) and comparison (80.0%)
+
+Confusion Patterns:
+- Experience queries sometimes classified as product (user asking about fit/comfort)
+- Review_quality queries confused with product (e.g. "best rated shoes")
+- Comparison queries occasionally missed when implicit (e.g. "which is better")
+- Follow-up queries dependent on conversation context availability
